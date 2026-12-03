@@ -1,9 +1,7 @@
 import React from 'react';
-import { useViewerStore } from '../store/viewerStore';
+import { ArrowLeft } from 'lucide-react';
 
 export const TopBanners: React.FC = () => {
-  const setPromptDialogOpen = useViewerStore((s) => s.setPromptDialogOpen);
-
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* TOP BAR 1: VMAKITEC ArchViz 3D */}
@@ -18,7 +16,7 @@ export const TopBanners: React.FC = () => {
         </a>
       </div>
 
-      {/* TOP BAR 2: Product title & See the prompt */}
+      {/* TOP BAR 2: Product title & Back to Showcase */}
       <div className="h-[68px] bg-[#171e28] border-b border-slate-700/70 flex items-center justify-between px-4 md:px-6 shadow-md">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-lg font-bold tracking-tight text-white">VMAKITEC ArchViz 3D</span>
@@ -27,13 +25,13 @@ export const TopBanners: React.FC = () => {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setPromptDialogOpen(true)}
-          className="min-h-[44px] px-4 md:px-5 rounded-lg bg-[#f2b84b] hover:bg-[#f5c565] active:bg-[#d99b2c] text-[#0d1117] font-semibold text-sm transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#f2b84b] focus:ring-offset-2 focus:ring-offset-[#171e28]"
+        <a
+          href="/"
+          className="min-h-[42px] px-4 rounded-lg bg-[#f2b84b] hover:bg-[#f5c565] active:bg-[#d99b2c] text-[#0d1117] font-semibold text-sm flex items-center gap-1.5 transition-colors shadow-sm"
         >
-          See the prompt
-        </button>
+          <ArrowLeft className="w-4 h-4" />
+          <span>All Projects</span>
+        </a>
       </div>
     </header>
   );

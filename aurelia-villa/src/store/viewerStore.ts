@@ -26,7 +26,6 @@ interface ViewerState {
   autoRotate: boolean;
   qualityPreset: QualityPreset;
   controlsVisible: boolean;
-  promptDialogOpen: boolean;
   helpDialogOpen: boolean;
   screenshotRequested: number;
   walkthrough: WalkthroughState;
@@ -47,7 +46,6 @@ interface ViewerState {
   toggleAutoRotate: () => void;
   setQualityPreset: (preset: QualityPreset) => void;
   toggleControlsVisible: () => void;
-  setPromptDialogOpen: (open: boolean) => void;
   setHelpDialogOpen: (open: boolean) => void;
   requestScreenshot: () => void;
   walkInsideRoom: (room: RoomConfig) => void;
@@ -71,7 +69,6 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
   autoRotate: false,
   qualityPreset: 'medium',
   controlsVisible: true,
-  promptDialogOpen: false,
   helpDialogOpen: false,
   screenshotRequested: 0,
   walkthrough: {
@@ -144,7 +141,6 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
   toggleAutoRotate: () => set((s) => ({ autoRotate: !s.autoRotate })),
   setQualityPreset: (preset) => set({ qualityPreset: preset }),
   toggleControlsVisible: () => set((s) => ({ controlsVisible: !s.controlsVisible })),
-  setPromptDialogOpen: (open) => set({ promptDialogOpen: open }),
   setHelpDialogOpen: (open) => set({ helpDialogOpen: open }),
   requestScreenshot: () => set((s) => ({ screenshotRequested: s.screenshotRequested + 1 })),
 

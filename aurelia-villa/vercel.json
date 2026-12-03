@@ -1,0 +1,11 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/solaris", "destination": "/solaris/index.html" },
+    { "source": "/solaris/", "destination": "/solaris/index.html" },
+    { "source": "/aurelia", "destination": "/index.html" },
+    { "source": "/aurelia/", "destination": "/index.html" }
+  ]
+}

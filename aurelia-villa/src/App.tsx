@@ -4,22 +4,25 @@ import { Viewport3D } from './viewer/Viewport3D';
 import { ControlPanel } from './components/ControlPanel';
 import { FloatingControls } from './components/FloatingControls';
 import { MobileJoystick } from './components/MobileJoystick';
-import { PromptDialog } from './components/PromptDialog';
 import { HelpDialog } from './components/HelpDialog';
+import { ShowcaseHome } from './components/ShowcaseHome';
 import { useViewerStore } from './store/viewerStore';
 
 export const App: React.FC = () => {
-  const promptDialogOpen = useViewerStore((s) => s.promptDialogOpen);
   const helpDialogOpen = useViewerStore((s) => s.helpDialogOpen);
+  const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+  const isAurelia = path === '/aurelia';
 
   useEffect(() => {
+    if (!isAurelia) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
         return;
       }
-      if (promptDialogOpen || helpDialogOpen) {
+      if (helpDialogOpen) {
         return;
       }
 
@@ -71,10 +74,14 @@ export const App: React.FC = () => {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [promptDialogOpen, helpDialogOpen]);
+  }, [isAurelia, helpDialogOpen]);
+
+  if (!isAurelia) {
+    return <ShowcaseHome />;
+  }
 
   return (
-    <div className="w-full h-full bg-[#0d1117] text-slate-100">
+    <div className="w-full h-full bg-[#0d1117] text-slate-100 overflow-hidden">
       <TopBanners />
 
       {/* Main 3D Viewport starting at exactly 102px */}
@@ -88,7 +95,6 @@ export const App: React.FC = () => {
         <MobileJoystick />
       </main>
 
-      <PromptDialog />
       <HelpDialog />
     </div>
   );

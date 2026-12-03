@@ -25,6 +25,52 @@ function addBox(
   return mesh;
 }
 
+function createEntranceNameboard(assetMats: AssetMaterialBank): THREE.Group {
+  const board = new THREE.Group();
+  board.name = 'entrance-nameboard';
+
+  // Brass outer frame & dark backing
+  addPart(board, rbox(5.0, 1.7, 0.14, 0.04, 2), assetMats.get('brass'), 0, 0, 0);
+  addPart(board, rbox(4.76, 1.46, 0.16, 0.03, 2), assetMats.get('metal-black'), 0, 0, 0.01);
+
+  if (typeof document !== 'undefined') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 768;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#14181f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#c9a24d';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+
+      ctx.fillStyle = '#f2b84b';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 48px Inter, Segoe UI, Arial, sans-serif';
+      ctx.fillText('VMAKITEC-Aurelia(Villa)', canvas.width / 2, 108);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 22px Inter, Segoe UI, Arial, sans-serif';
+      ctx.fillText('VMK-VILLA-001 · MODERN LUXURY DUPLEX', canvas.width / 2, 178);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      const faceMat = new THREE.MeshStandardMaterial({
+        map: tex,
+        roughness: 0.3,
+        metalness: 0.25,
+      });
+      addPart(board, new THREE.PlaneGeometry(4.64, 1.38), faceMat, 0, 0, 0.095, { castShadow: false });
+    }
+  }
+
+  return board;
+}
+
 function createLayeredTree(
   x: number,
   z: number,
@@ -117,6 +163,12 @@ export function buildLandscapeGroup(
     addBox(group, 0.35, 0.6, 0.2, lx, 3.5, -15.35, metalMat);
     addBox(group, 0.25, 0.2, 0.15, lx, 3.5, -15.42, lightMat, false, false);
   }
+
+  // Entrance Nameboard on front boundary wall next to pedestrian gate
+  const nameboard = createEntranceNameboard(assetMats);
+  nameboard.position.set(13.6, 3.35, -15.32);
+  nameboard.rotation.y = Math.PI; // Face East toward the road (-Z)
+  group.add(nameboard);
 
   // Slatted Metal Gates
   for (let gx = 24.4; gx <= 38.6; gx += 0.7) {

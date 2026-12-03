@@ -16,13 +16,13 @@ test.describe('VMAKITEC ArchViz 3D — The Aurelia Villa E2E', () => {
     });
 
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
+    await page.goto('/aurelia');
 
-    // Document title & Top Banners
+    // Document title & Top Banners (no See the prompt button, All Projects link present)
     await expect(page).toHaveTitle('VMAKITEC ArchViz 3D — The Aurelia Villa');
     await expect(page.getByText(/archviz\.vmakitec\.tech/i)).toBeVisible();
-    const promptBtn = page.getByRole('button', { name: 'See the prompt' });
-    await expect(promptBtn).toBeVisible();
+    await expect(page.getByRole('link', { name: /All Projects/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'See the prompt' })).toHaveCount(0);
 
     // Graphics Quality Preset check
     await page.getByRole('button', { name: 'high', exact: true }).click();
@@ -101,15 +101,11 @@ test.describe('VMAKITEC ArchViz 3D — The Aurelia Villa E2E', () => {
     ]);
     expect(download.suggestedFilename()).toMatch(/^aurelia-villa-.*\.png$/);
 
-    // Prompt Dialog: Open, Scroll, Copy, Close & Focus restoration
-    await promptBtn.click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await expect(page.getByLabel('Recreation prompt text')).toBeVisible();
-    await page.getByRole('button', { name: 'Copy prompt' }).click();
-    await page.getByRole('button', { name: 'Close' }).click();
-    await expect(dialog).not.toBeVisible();
-    await expect(promptBtn).toBeFocused();
+    // Showcase Portal at /
+    await page.goto('/');
+    await expect(page.getByText('The Aurelia Villa')).toBeVisible();
+    await expect(page.getByText('The Solaris Residence')).toBeVisible();
+    await page.goto('/aurelia');
 
     // Mobile Responsive Layout
     await page.setViewportSize({ width: 390, height: 844 });
