@@ -1,0 +1,17 @@
+THIRD-PARTY NOTICES
+VMAKITEC ArchViz 3D — The Aurelia Villa (VMK-VILLA-001)
+VMAKITEC Services and Tech Solutions
+
+This software incorporates the following open-source libraries:
+
+1. React & React DOM (MIT License) - Meta Platforms, Inc.
+2. Three.js (MIT License) - Three.js Authors
+3. @react-three/fiber & @react-three/drei (MIT License) - Poimandres
+4. Zustand (MIT License) - Poimandres
+5. Zod (MIT License) - Colin McDonnell
+6. Lucide React (ISC License) - Lucide Contributors
+7. Tailwind CSS (MIT License) - Tailwind Labs, Inc.
+8. Vite (MIT License) - Evan You & Vite Contributors
+
+All 3D geometry and textures in this project are procedurally generated at runtime.
+No external copyrighted 3D models or remote texture assets are redistributed.

@@ -1,0 +1,3920 @@
+{
+  "project": {
+    "id": "VMK-VILLA-001",
+    "name": "The Aurelia Villa",
+    "product": "VMAKITEC ArchViz 3D",
+    "company": "VMAKITEC Services and Tech Solutions",
+    "version": "1.0.0",
+    "checksum": "VMK-16F6A414"
+  },
+  "site": {
+    "plotWidth": 50,
+    "plotDepth": 70,
+    "buildingWidth": 40,
+    "buildingDepth": 45,
+    "frontSetback": 15,
+    "rearSetback": 10,
+    "leftSetback": 5,
+    "rightSetback": 5,
+    "facing": "east"
+  },
+  "levels": [
+    {
+      "id": "ground",
+      "name": "Ground Floor",
+      "shortName": "GF",
+      "elevation": 1.5,
+      "ceilingElevation": 12.5,
+      "clearHeight": 11,
+      "slabThickness": 1.5,
+      "dollhouseCutOffset": 8.5
+    },
+    {
+      "id": "first",
+      "name": "First Floor",
+      "shortName": "1F",
+      "elevation": 13,
+      "ceilingElevation": 23,
+      "clearHeight": 10,
+      "slabThickness": 0.5,
+      "dollhouseCutOffset": 8
+    },
+    {
+      "id": "roof",
+      "name": "Roof Terrace",
+      "shortName": "RF",
+      "elevation": 23.5,
+      "ceilingElevation": 32,
+      "clearHeight": 8.5,
+      "slabThickness": 0.5,
+      "dollhouseCutOffset": 7.5
+    }
+  ],
+  "rooms": [
+    {
+      "id": "gf-living",
+      "name": "Double-Height Living",
+      "levelId": "ground",
+      "category": "living",
+      "zone": [
+        0,
+        0,
+        15,
+        18
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 248.4,
+      "finishedDimensions": "14'-0\" × 17'-9\"",
+      "spawnPoint": [
+        7.5,
+        1.5,
+        9
+      ],
+      "furnitureSummary": "Sectional sofa, 2 accent armchairs, coffee table, area rug, TV console, chandelier"
+    },
+    {
+      "id": "gf-foyer",
+      "name": "Entrance Foyer",
+      "levelId": "ground",
+      "category": "circulation",
+      "zone": [
+        15,
+        0,
+        10,
+        12
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 106.5,
+      "finishedDimensions": "9'-7\" × 11'-1\"",
+      "spawnPoint": [
+        20,
+        1.5,
+        6
+      ],
+      "furnitureSummary": "Wooden main double door, entry console, decorative mirror, indoor planter"
+    },
+    {
+      "id": "gf-formal-lounge",
+      "name": "Formal Lounge",
+      "levelId": "ground",
+      "category": "living",
+      "zone": [
+        25,
+        0,
+        15,
+        18
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 244,
+      "finishedDimensions": "14'-0\" × 17'-5\"",
+      "spawnPoint": [
+        32.5,
+        1.5,
+        9
+      ],
+      "furnitureSummary": "3-seater sofa, 2 armchairs, coffee table, rug, side console"
+    },
+    {
+      "id": "gf-family-lounge",
+      "name": "Family Lounge",
+      "levelId": "ground",
+      "category": "living",
+      "zone": [
+        0,
+        18,
+        15,
+        12
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 165,
+      "finishedDimensions": "14'-0\" × 11'-9\"",
+      "spawnPoint": [
+        7.5,
+        1.5,
+        24
+      ],
+      "furnitureSummary": "Lounge sofa, coffee table, TV console, bookshelf"
+    },
+    {
+      "id": "gf-stair",
+      "name": "Stair & Circulation",
+      "levelId": "ground",
+      "category": "circulation",
+      "zone": [
+        15,
+        12,
+        10,
+        18
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 168,
+      "finishedDimensions": "9'-7\" × 17'-6\"",
+      "spawnPoint": [
+        20,
+        1.5,
+        13.5
+      ],
+      "furnitureSummary": "Dog-legged staircase to First Floor (20 risers) with glass & teak balustrade"
+    },
+    {
+      "id": "gf-dining",
+      "name": "Dining Room",
+      "levelId": "ground",
+      "category": "living",
+      "zone": [
+        25,
+        18,
+        15,
+        12
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 165,
+      "finishedDimensions": "14'-0\" × 11'-9\"",
+      "spawnPoint": [
+        32.5,
+        1.5,
+        24
+      ],
+      "furnitureSummary": "6-seater dining table, 6 dining chairs, pendant lights, crockery cabinet"
+    },
+    {
+      "id": "gf-guest-bed",
+      "name": "Guest Bedroom",
+      "levelId": "ground",
+      "category": "bedroom",
+      "zone": [
+        0,
+        30,
+        15,
+        15
+      ],
+      "floorMaterial": "oak-wood",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 196,
+      "finishedDimensions": "14'-0\" × 14'-0\"",
+      "spawnPoint": [
+        7.5,
+        1.5,
+        37.5
+      ],
+      "furnitureSummary": "Queen bed, 2 bedside tables, wardrobe, study desk & chair"
+    },
+    {
+      "id": "gf-utility",
+      "name": "Utility",
+      "levelId": "ground",
+      "category": "service",
+      "zone": [
+        15,
+        30,
+        10,
+        7
+      ],
+      "floorMaterial": "bathroom-tile",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 61.5,
+      "finishedDimensions": "9'-7\" × 6'-5\"",
+      "spawnPoint": [
+        20,
+        1.5,
+        33.5
+      ],
+      "furnitureSummary": "Washing machine, utility sink, storage shelves"
+    },
+    {
+      "id": "gf-guest-bath",
+      "name": "Guest Bathroom",
+      "levelId": "ground",
+      "category": "bathroom",
+      "zone": [
+        15,
+        37,
+        10,
+        8
+      ],
+      "floorMaterial": "bathroom-tile",
+      "wallMaterial": "ceramic-tile",
+      "netAreaSqFt": 68,
+      "finishedDimensions": "9'-7\" × 7'-1\"",
+      "spawnPoint": [
+        20,
+        1.5,
+        41
+      ],
+      "furnitureSummary": "WC, vanity with mirror, glass-partitioned shower"
+    },
+    {
+      "id": "gf-kitchen",
+      "name": "Kitchen",
+      "levelId": "ground",
+      "category": "kitchen",
+      "zone": [
+        25,
+        30,
+        15,
+        15
+      ],
+      "floorMaterial": "ceramic-tile",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 196,
+      "finishedDimensions": "14'-0\" × 14'-0\"",
+      "spawnPoint": [
+        30,
+        1.5,
+        36
+      ],
+      "furnitureSummary": "Modular L-counter, kitchen island, refrigerator, stove & chimney, sink"
+    },
+    {
+      "id": "ff-void",
+      "name": "Open-to-Below Void",
+      "levelId": "first",
+      "category": "void",
+      "zone": [
+        0,
+        0,
+        15,
+        18
+      ],
+      "floorMaterial": "glass-arch",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 248.4,
+      "finishedDimensions": "14'-0\" × 17'-9\"",
+      "spawnPoint": [
+        7.5,
+        13,
+        22
+      ],
+      "furnitureSummary": "Double-height volume overlooking Ground Floor Living Room",
+      "isVoid": true
+    },
+    {
+      "id": "ff-balcony",
+      "name": "Front Balcony",
+      "levelId": "first",
+      "category": "outdoor",
+      "zone": [
+        15,
+        0,
+        25,
+        6
+      ],
+      "floorMaterial": "terrace-paver",
+      "wallMaterial": "warm-white-plaster",
+      "netAreaSqFt": 138,
+      "finishedDimensions": "24'-0\" × 5'-9\"",
+      "spawnPoint": [
+        22,
+        13,
+        3
+      ],
+      "furnitureSummary": "Toughened glass railing, 2 outdoor lounge chairs, side table, planters",
+      "isOutdoor": true
+    },
+    {
+      "id": "ff-passage",
+      "name": "Upper Passage",
+      "levelId": "first",
+      "category": "circulation",
+      "zone": [
+        15,
+        6,
+        10,
+        6
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 54,
+      "finishedDimensions": "9'-7\" × 5'-7\"",
+      "spawnPoint": [
+        20,
+        13,
+        9
+      ],
+      "furnitureSummary": "Balcony sliding door access, circulation to Master Suite and Staircase"
+    },
+    {
+      "id": "ff-master-bed",
+      "name": "Master Bedroom",
+      "levelId": "first",
+      "category": "bedroom",
+      "zone": [
+        25,
+        6,
+        15,
+        12
+      ],
+      "floorMaterial": "oak-wood",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 162,
+      "finishedDimensions": "14'-0\" × 11'-7\"",
+      "spawnPoint": [
+        30,
+        13,
+        12
+      ],
+      "furnitureSummary": "King bed with upholstered headboard, 2 bedside tables, TV console, balcony access"
+    },
+    {
+      "id": "ff-stair",
+      "name": "Stair & Landing",
+      "levelId": "first",
+      "category": "circulation",
+      "zone": [
+        15,
+        12,
+        10,
+        18
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 168,
+      "finishedDimensions": "9'-7\" × 17'-6\"",
+      "spawnPoint": [
+        20,
+        13,
+        13.5
+      ],
+      "furnitureSummary": "Staircase landing from Ground Floor & flight up to Roof Terrace (18 risers)"
+    },
+    {
+      "id": "ff-family-lounge",
+      "name": "Upper Family Lounge",
+      "levelId": "first",
+      "category": "living",
+      "zone": [
+        0,
+        18,
+        15,
+        12
+      ],
+      "floorMaterial": "oak-wood",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 162,
+      "finishedDimensions": "14'-0\" × 11'-7\"",
+      "spawnPoint": [
+        7.5,
+        13,
+        24
+      ],
+      "furnitureSummary": "Sofa, coffee table, glass railing overlooking Double-Height Living"
+    },
+    {
+      "id": "ff-dressing",
+      "name": "Walk-in Dressing",
+      "levelId": "first",
+      "category": "service",
+      "zone": [
+        25,
+        18,
+        15,
+        6
+      ],
+      "floorMaterial": "oak-wood",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 78,
+      "finishedDimensions": "14'-0\" × 5'-7\"",
+      "spawnPoint": [
+        32.5,
+        13,
+        21
+      ],
+      "furnitureSummary": "Full-height wardrobes, dressing table with mirror"
+    },
+    {
+      "id": "ff-master-bath",
+      "name": "Master Bathroom",
+      "levelId": "first",
+      "category": "bathroom",
+      "zone": [
+        25,
+        24,
+        15,
+        6
+      ],
+      "floorMaterial": "bathroom-tile",
+      "wallMaterial": "ceramic-tile",
+      "netAreaSqFt": 78,
+      "finishedDimensions": "14'-0\" × 5'-7\"",
+      "spawnPoint": [
+        32.5,
+        13,
+        27
+      ],
+      "furnitureSummary": "Double vanity, WC, glass-enclosed rain shower"
+    },
+    {
+      "id": "ff-bed-3",
+      "name": "Bedroom 3",
+      "levelId": "first",
+      "category": "bedroom",
+      "zone": [
+        0,
+        30,
+        15,
+        15
+      ],
+      "floorMaterial": "oak-wood",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 196,
+      "finishedDimensions": "14'-0\" × 14'-0\"",
+      "spawnPoint": [
+        7.5,
+        13,
+        37.5
+      ],
+      "furnitureSummary": "Queen bed, wardrobe, study desk & chair, bedside tables"
+    },
+    {
+      "id": "ff-rear-passage",
+      "name": "Rear Passage",
+      "levelId": "first",
+      "category": "circulation",
+      "zone": [
+        15,
+        30,
+        10,
+        7
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 61.5,
+      "finishedDimensions": "9'-7\" × 6'-5\"",
+      "spawnPoint": [
+        20,
+        13,
+        33.5
+      ],
+      "furnitureSummary": "Connects Bedroom 3, Bedroom 4, Common Bathroom, and Staircase"
+    },
+    {
+      "id": "ff-common-bath",
+      "name": "Common Bathroom",
+      "levelId": "first",
+      "category": "bathroom",
+      "zone": [
+        15,
+        37,
+        10,
+        8
+      ],
+      "floorMaterial": "bathroom-tile",
+      "wallMaterial": "ceramic-tile",
+      "netAreaSqFt": 68,
+      "finishedDimensions": "9'-7\" × 7'-1\"",
+      "spawnPoint": [
+        20,
+        13,
+        41
+      ],
+      "furnitureSummary": "WC, vanity with mirror, glass shower enclosure"
+    },
+    {
+      "id": "ff-bed-4",
+      "name": "Bedroom 4",
+      "levelId": "first",
+      "category": "bedroom",
+      "zone": [
+        25,
+        30,
+        15,
+        15
+      ],
+      "floorMaterial": "oak-wood",
+      "wallMaterial": "interior-paint",
+      "netAreaSqFt": 196,
+      "finishedDimensions": "14'-0\" × 14'-0\"",
+      "spawnPoint": [
+        32.5,
+        13,
+        37.5
+      ],
+      "furnitureSummary": "Queen bed, wardrobe, study desk & chair, bedside tables"
+    },
+    {
+      "id": "rf-open-terrace",
+      "name": "Open Terrace",
+      "levelId": "roof",
+      "category": "outdoor",
+      "zone": [
+        0,
+        0,
+        15,
+        18
+      ],
+      "floorMaterial": "terrace-paver",
+      "wallMaterial": "warm-white-plaster",
+      "netAreaSqFt": 256,
+      "finishedDimensions": "14'-3\" × 18'-0\"",
+      "spawnPoint": [
+        7.5,
+        23.5,
+        9
+      ],
+      "furnitureSummary": "Open walkable terrace with parapet & outdoor lounge seating",
+      "isOutdoor": true
+    },
+    {
+      "id": "rf-pergola",
+      "name": "Pergola Lounge",
+      "levelId": "roof",
+      "category": "outdoor",
+      "zone": [
+        25,
+        0,
+        15,
+        15
+      ],
+      "floorMaterial": "teak-wood",
+      "wallMaterial": "warm-white-plaster",
+      "netAreaSqFt": 210,
+      "finishedDimensions": "14'-3\" × 14'-9\"",
+      "spawnPoint": [
+        32.5,
+        23.5,
+        7.5
+      ],
+      "furnitureSummary": "Modern teak pergola, outdoor sofa, outdoor dining table & chairs",
+      "isOutdoor": true
+    },
+    {
+      "id": "rf-stair-enclosure",
+      "name": "Stair Enclosure",
+      "levelId": "roof",
+      "category": "circulation",
+      "zone": [
+        15,
+        12,
+        10,
+        18
+      ],
+      "floorMaterial": "marble-floor",
+      "wallMaterial": "warm-white-plaster",
+      "netAreaSqFt": 162,
+      "finishedDimensions": "9'-3\" × 17'-3\"",
+      "spawnPoint": [
+        20,
+        23.5,
+        13.5
+      ],
+      "furnitureSummary": "Staircase headroom enclosure with roof access door"
+    },
+    {
+      "id": "rf-garden",
+      "name": "Rooftop Garden",
+      "levelId": "roof",
+      "category": "outdoor",
+      "zone": [
+        0,
+        30,
+        15,
+        12
+      ],
+      "floorMaterial": "grass-lawn",
+      "wallMaterial": "warm-white-plaster",
+      "netAreaSqFt": 170,
+      "finishedDimensions": "14'-3\" × 12'-0\"",
+      "spawnPoint": [
+        7.5,
+        23.5,
+        36
+      ],
+      "furnitureSummary": "Raised planters, manicured rooftop turf, greenery",
+      "isOutdoor": true
+    },
+    {
+      "id": "rf-service",
+      "name": "Water Tank & Service",
+      "levelId": "roof",
+      "category": "service",
+      "zone": [
+        15,
+        37,
+        10,
+        8
+      ],
+      "floorMaterial": "concrete-slab",
+      "wallMaterial": "charcoal-panel",
+      "netAreaSqFt": 72,
+      "finishedDimensions": "9'-3\" × 7'-6\"",
+      "spawnPoint": [
+        20,
+        23.5,
+        38
+      ],
+      "furnitureSummary": "Screened overhead water tank & HVAC outdoor condenser units",
+      "isOutdoor": true
+    },
+    {
+      "id": "rf-solar",
+      "name": "Solar Panel Zone",
+      "levelId": "roof",
+      "category": "service",
+      "zone": [
+        25,
+        35,
+        15,
+        10
+      ],
+      "floorMaterial": "terrace-paver",
+      "wallMaterial": "warm-white-plaster",
+      "netAreaSqFt": 140,
+      "finishedDimensions": "14'-3\" × 9'-6\"",
+      "spawnPoint": [
+        26,
+        23.5,
+        36
+      ],
+      "furnitureSummary": "6.0 kW tilted monocrystalline solar photovoltaic array",
+      "isOutdoor": true
+    }
+  ],
+  "walls": [
+    {
+      "id": "gf-ext-front-living",
+      "levelId": "ground",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        15,
+        0
+      ],
+      "thickness": 0.75,
+      "height": 21.5,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "charcoal-panel",
+      "isExterior": true
+    },
+    {
+      "id": "gf-ext-front-foyer",
+      "levelId": "ground",
+      "start": [
+        15,
+        0
+      ],
+      "end": [
+        25,
+        0
+      ],
+      "thickness": 0.75,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "gf-ext-front-lounge",
+      "levelId": "ground",
+      "start": [
+        25,
+        0
+      ],
+      "end": [
+        40,
+        0
+      ],
+      "thickness": 0.75,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "gf-ext-rear",
+      "levelId": "ground",
+      "start": [
+        0,
+        45
+      ],
+      "end": [
+        40,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "gf-ext-left-living",
+      "levelId": "ground",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        0,
+        18
+      ],
+      "thickness": 0.75,
+      "height": 21.5,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "gf-ext-left-rear",
+      "levelId": "ground",
+      "start": [
+        0,
+        18
+      ],
+      "end": [
+        0,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "gf-ext-right",
+      "levelId": "ground",
+      "start": [
+        40,
+        0
+      ],
+      "end": [
+        40,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "gf-int-x15-front",
+      "levelId": "ground",
+      "start": [
+        15,
+        0
+      ],
+      "end": [
+        15,
+        18
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-x15-mid",
+      "levelId": "ground",
+      "start": [
+        15,
+        18
+      ],
+      "end": [
+        15,
+        30
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-x15-rear",
+      "levelId": "ground",
+      "start": [
+        15,
+        30
+      ],
+      "end": [
+        15,
+        45
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-x25-front",
+      "levelId": "ground",
+      "start": [
+        25,
+        0
+      ],
+      "end": [
+        25,
+        18
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-x25-mid",
+      "levelId": "ground",
+      "start": [
+        25,
+        18
+      ],
+      "end": [
+        25,
+        30
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-x25-rear",
+      "levelId": "ground",
+      "start": [
+        25,
+        30
+      ],
+      "end": [
+        25,
+        45
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-z12-foyer",
+      "levelId": "ground",
+      "start": [
+        15,
+        12
+      ],
+      "end": [
+        25,
+        12
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-z18-dining",
+      "levelId": "ground",
+      "start": [
+        25,
+        18
+      ],
+      "end": [
+        40,
+        18
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-z30-all",
+      "levelId": "ground",
+      "start": [
+        0,
+        30
+      ],
+      "end": [
+        40,
+        30
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "gf-int-z37-bath",
+      "levelId": "ground",
+      "start": [
+        15,
+        37
+      ],
+      "end": [
+        25,
+        37
+      ],
+      "thickness": 0.375,
+      "height": 11,
+      "interiorMaterial": "ceramic-tile",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-ext-front-z6",
+      "levelId": "first",
+      "start": [
+        15,
+        6
+      ],
+      "end": [
+        40,
+        6
+      ],
+      "thickness": 0.75,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "charcoal-panel",
+      "isExterior": true
+    },
+    {
+      "id": "ff-ext-rear",
+      "levelId": "first",
+      "start": [
+        0,
+        45
+      ],
+      "end": [
+        40,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "ff-ext-left-rear",
+      "levelId": "first",
+      "start": [
+        0,
+        18
+      ],
+      "end": [
+        0,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "ff-ext-right",
+      "levelId": "first",
+      "start": [
+        40,
+        6
+      ],
+      "end": [
+        40,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "ff-int-x15-front",
+      "levelId": "first",
+      "start": [
+        15,
+        6
+      ],
+      "end": [
+        15,
+        18
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-x15-mid",
+      "levelId": "first",
+      "start": [
+        15,
+        18
+      ],
+      "end": [
+        15,
+        30
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-x15-rear",
+      "levelId": "first",
+      "start": [
+        15,
+        30
+      ],
+      "end": [
+        15,
+        45
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-x25-front",
+      "levelId": "first",
+      "start": [
+        25,
+        6
+      ],
+      "end": [
+        25,
+        30
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-x25-rear",
+      "levelId": "first",
+      "start": [
+        25,
+        30
+      ],
+      "end": [
+        25,
+        45
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-z12-passage",
+      "levelId": "first",
+      "start": [
+        15,
+        12
+      ],
+      "end": [
+        25,
+        12
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-z18-dressing",
+      "levelId": "first",
+      "start": [
+        25,
+        18
+      ],
+      "end": [
+        40,
+        18
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-z24-mbath",
+      "levelId": "first",
+      "start": [
+        25,
+        24
+      ],
+      "end": [
+        40,
+        24
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "ceramic-tile",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-z30-all",
+      "levelId": "first",
+      "start": [
+        0,
+        30
+      ],
+      "end": [
+        40,
+        30
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "ff-int-z37-cbath",
+      "levelId": "first",
+      "start": [
+        15,
+        37
+      ],
+      "end": [
+        25,
+        37
+      ],
+      "thickness": 0.375,
+      "height": 10,
+      "interiorMaterial": "ceramic-tile",
+      "exteriorMaterial": "interior-paint",
+      "isExterior": false
+    },
+    {
+      "id": "rf-parapet-front",
+      "levelId": "roof",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        40,
+        0
+      ],
+      "thickness": 0.75,
+      "height": 3.5,
+      "interiorMaterial": "warm-white-plaster",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true,
+      "isParapet": true
+    },
+    {
+      "id": "rf-parapet-rear",
+      "levelId": "roof",
+      "start": [
+        0,
+        45
+      ],
+      "end": [
+        40,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 3.5,
+      "interiorMaterial": "warm-white-plaster",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true,
+      "isParapet": true
+    },
+    {
+      "id": "rf-parapet-left",
+      "levelId": "roof",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        0,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 3.5,
+      "interiorMaterial": "warm-white-plaster",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true,
+      "isParapet": true
+    },
+    {
+      "id": "rf-parapet-right",
+      "levelId": "roof",
+      "start": [
+        40,
+        0
+      ],
+      "end": [
+        40,
+        45
+      ],
+      "thickness": 0.75,
+      "height": 3.5,
+      "interiorMaterial": "warm-white-plaster",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true,
+      "isParapet": true
+    },
+    {
+      "id": "rf-stair-front",
+      "levelId": "roof",
+      "start": [
+        15,
+        12
+      ],
+      "end": [
+        25,
+        12
+      ],
+      "thickness": 0.75,
+      "height": 8.5,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "charcoal-panel",
+      "isExterior": true
+    },
+    {
+      "id": "rf-stair-rear",
+      "levelId": "roof",
+      "start": [
+        15,
+        30
+      ],
+      "end": [
+        25,
+        30
+      ],
+      "thickness": 0.75,
+      "height": 8.5,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "rf-stair-left",
+      "levelId": "roof",
+      "start": [
+        15,
+        12
+      ],
+      "end": [
+        15,
+        30
+      ],
+      "thickness": 0.75,
+      "height": 8.5,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    },
+    {
+      "id": "rf-stair-right",
+      "levelId": "roof",
+      "start": [
+        25,
+        12
+      ],
+      "end": [
+        25,
+        30
+      ],
+      "thickness": 0.75,
+      "height": 8.5,
+      "interiorMaterial": "interior-paint",
+      "exteriorMaterial": "warm-white-plaster",
+      "isExterior": true
+    }
+  ],
+  "openings": [
+    {
+      "id": "op-dh-front",
+      "wallId": "gf-ext-front-living",
+      "type": "window",
+      "offset": 1,
+      "width": 13,
+      "height": 19.5,
+      "sillHeight": 0.75,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-dh-left",
+      "wallId": "gf-ext-left-living",
+      "type": "window",
+      "offset": 6.5,
+      "width": 4.5,
+      "height": 18,
+      "sillHeight": 2,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-main-door",
+      "wallId": "gf-ext-front-foyer",
+      "type": "double-door",
+      "offset": 2.5,
+      "width": 5,
+      "height": 8.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "frameMaterial": "metal-black",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-gf-lounge-front",
+      "wallId": "gf-ext-front-lounge",
+      "type": "window",
+      "offset": 3,
+      "width": 9,
+      "height": 7,
+      "sillHeight": 2,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-lounge-right",
+      "wallId": "gf-ext-right",
+      "type": "window",
+      "offset": 5,
+      "width": 8,
+      "height": 6.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-dining-right",
+      "wallId": "gf-ext-right",
+      "type": "window",
+      "offset": 20.5,
+      "width": 7,
+      "height": 6.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-kitchen-right",
+      "wallId": "gf-ext-right",
+      "type": "window",
+      "offset": 35,
+      "width": 5,
+      "height": 4.5,
+      "sillHeight": 3.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-guest-rear",
+      "wallId": "gf-ext-rear",
+      "type": "window",
+      "offset": 4.5,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 3,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-bath-vent",
+      "wallId": "gf-ext-rear",
+      "type": "ventilation",
+      "offset": 18.5,
+      "width": 3,
+      "height": 2.5,
+      "sillHeight": 6.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-kitchen-door",
+      "wallId": "gf-ext-rear",
+      "type": "door",
+      "offset": 26.5,
+      "width": 3,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "out",
+      "frameMaterial": "metal-black",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-gf-kitchen-rear",
+      "wallId": "gf-ext-rear",
+      "type": "window",
+      "offset": 32,
+      "width": 5.5,
+      "height": 4.5,
+      "sillHeight": 3.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-family-left",
+      "wallId": "gf-ext-left-rear",
+      "type": "window",
+      "offset": 3.5,
+      "width": 5,
+      "height": 5.5,
+      "sillHeight": 3,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-guest-left",
+      "wallId": "gf-ext-left-rear",
+      "type": "window",
+      "offset": 16.5,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 3,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-gf-arch-living-foyer",
+      "wallId": "gf-int-x15-front",
+      "type": "archway",
+      "offset": 2,
+      "width": 8,
+      "height": 9.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-gf-arch-family-stair",
+      "wallId": "gf-int-x15-mid",
+      "type": "archway",
+      "offset": 2.5,
+      "width": 7,
+      "height": 9,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-gf-door-guest-bath",
+      "wallId": "gf-int-x15-rear",
+      "type": "door",
+      "offset": 9.5,
+      "width": 2.75,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "oak-wood"
+    },
+    {
+      "id": "op-gf-arch-foyer-lounge",
+      "wallId": "gf-int-x25-front",
+      "type": "archway",
+      "offset": 2.5,
+      "width": 7,
+      "height": 9.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-gf-arch-stair-dining",
+      "wallId": "gf-int-x25-mid",
+      "type": "archway",
+      "offset": 2.25,
+      "width": 7.5,
+      "height": 9,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-gf-door-utility",
+      "wallId": "gf-int-x25-rear",
+      "type": "door",
+      "offset": 2,
+      "width": 3,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "oak-wood"
+    },
+    {
+      "id": "op-gf-arch-foyer-stair",
+      "wallId": "gf-int-z12-foyer",
+      "type": "archway",
+      "offset": 1.25,
+      "width": 7.5,
+      "height": 9.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-gf-arch-lounge-dining",
+      "wallId": "gf-int-z18-dining",
+      "type": "archway",
+      "offset": 2.5,
+      "width": 10,
+      "height": 9.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-gf-door-guest-bed",
+      "wallId": "gf-int-z30-all",
+      "type": "door",
+      "offset": 10.5,
+      "width": 3.25,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-gf-arch-dining-kitchen",
+      "wallId": "gf-int-z30-all",
+      "type": "archway",
+      "offset": 27.5,
+      "width": 10,
+      "height": 9,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-ff-balcony-passage",
+      "wallId": "ff-ext-front-z6",
+      "type": "sliding-door",
+      "offset": 2,
+      "width": 6,
+      "height": 8,
+      "sillHeight": 0,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-balcony-master",
+      "wallId": "ff-ext-front-z6",
+      "type": "sliding-door",
+      "offset": 13.5,
+      "width": 8,
+      "height": 8,
+      "sillHeight": 0,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-master-right",
+      "wallId": "ff-ext-right",
+      "type": "window",
+      "offset": 3,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-mbath-right",
+      "wallId": "ff-ext-right",
+      "type": "ventilation",
+      "offset": 19.5,
+      "width": 3,
+      "height": 2.5,
+      "sillHeight": 5.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-bed4-right",
+      "wallId": "ff-ext-right",
+      "type": "window",
+      "offset": 28.5,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-bed3-rear",
+      "wallId": "ff-ext-rear",
+      "type": "window",
+      "offset": 4.5,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-cbath-rear",
+      "wallId": "ff-ext-rear",
+      "type": "ventilation",
+      "offset": 18.5,
+      "width": 3,
+      "height": 2.5,
+      "sillHeight": 5.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-bed4-rear",
+      "wallId": "ff-ext-rear",
+      "type": "window",
+      "offset": 29.5,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-family-left",
+      "wallId": "ff-ext-left-rear",
+      "type": "window",
+      "offset": 3.5,
+      "width": 5,
+      "height": 5.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-bed3-left",
+      "wallId": "ff-ext-left-rear",
+      "type": "window",
+      "offset": 16.5,
+      "width": 6,
+      "height": 5.5,
+      "sillHeight": 2.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-win-void-passage",
+      "wallId": "ff-int-x15-front",
+      "type": "window",
+      "offset": 1,
+      "width": 5,
+      "height": 5.5,
+      "sillHeight": 3.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-win-stair-family",
+      "wallId": "ff-int-x15-mid",
+      "type": "window",
+      "offset": 0.5,
+      "width": 8,
+      "height": 5.5,
+      "sillHeight": 3.5,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    },
+    {
+      "id": "op-ff-arch-stair-family",
+      "wallId": "ff-int-x15-mid",
+      "type": "archway",
+      "offset": 9,
+      "width": 3,
+      "height": 8.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-ff-door-bed3",
+      "wallId": "ff-int-z30-all",
+      "type": "door",
+      "offset": 10.5,
+      "width": 3.25,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-ff-door-cbath",
+      "wallId": "ff-int-z37-cbath",
+      "type": "door",
+      "offset": 1,
+      "width": 2.75,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "oak-wood"
+    },
+    {
+      "id": "op-ff-door-bed4",
+      "wallId": "ff-int-x25-rear",
+      "type": "door",
+      "offset": 0.8,
+      "width": 3.25,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-ff-arch-stair-rear",
+      "wallId": "ff-int-z30-all",
+      "type": "archway",
+      "offset": 16.5,
+      "width": 7,
+      "height": 8.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-ff-arch-passage-stair",
+      "wallId": "ff-int-z12-passage",
+      "type": "archway",
+      "offset": 1.5,
+      "width": 7,
+      "height": 8.5,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-ff-door-master",
+      "wallId": "ff-int-x25-front",
+      "type": "door",
+      "offset": 2.5,
+      "width": 3.5,
+      "height": 8,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-ff-arch-master-dressing",
+      "wallId": "ff-int-z18-dressing",
+      "type": "archway",
+      "offset": 5.5,
+      "width": 4,
+      "height": 8,
+      "sillHeight": 0
+    },
+    {
+      "id": "op-ff-door-master-bath",
+      "wallId": "ff-int-z24-mbath",
+      "type": "door",
+      "offset": 5.5,
+      "width": 2.75,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "in",
+      "panelMaterial": "oak-wood"
+    },
+    {
+      "id": "op-rf-stair-door",
+      "wallId": "rf-stair-front",
+      "type": "door",
+      "offset": 3.25,
+      "width": 3.5,
+      "height": 7.5,
+      "sillHeight": 0,
+      "swingDirection": "out",
+      "frameMaterial": "metal-black",
+      "panelMaterial": "teak-wood"
+    },
+    {
+      "id": "op-rf-stair-win",
+      "wallId": "rf-stair-rear",
+      "type": "window",
+      "offset": 2.5,
+      "width": 5,
+      "height": 4,
+      "sillHeight": 3,
+      "frameMaterial": "metal-black",
+      "panelMaterial": "glass-arch"
+    }
+  ],
+  "slabs": [
+    {
+      "id": "slab-ground",
+      "levelId": "ground",
+      "elevation": 1.5,
+      "thickness": 1.5,
+      "outerPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "cutouts": [],
+      "topMaterial": "marble-floor",
+      "bottomMaterial": "concrete-slab"
+    },
+    {
+      "id": "slab-first",
+      "levelId": "first",
+      "elevation": 13,
+      "thickness": 0.5,
+      "outerPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "cutouts": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            0,
+            18
+          ]
+        ],
+        [
+          [
+            15.2,
+            15
+          ],
+          [
+            21.6,
+            15
+          ],
+          [
+            21.6,
+            27
+          ],
+          [
+            15.2,
+            27
+          ]
+        ]
+      ],
+      "topMaterial": "oak-wood",
+      "bottomMaterial": "interior-paint"
+    },
+    {
+      "id": "slab-roof",
+      "levelId": "roof",
+      "elevation": 23.5,
+      "thickness": 0.5,
+      "outerPolygon": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "cutouts": [
+        [
+          [
+            15.2,
+            15
+          ],
+          [
+            21.6,
+            15
+          ],
+          [
+            21.6,
+            27
+          ],
+          [
+            15.2,
+            27
+          ]
+        ]
+      ],
+      "topMaterial": "terrace-paver",
+      "bottomMaterial": "interior-paint"
+    },
+    {
+      "id": "slab-stair-roof",
+      "levelId": "roof",
+      "elevation": 32,
+      "thickness": 0.5,
+      "outerPolygon": [
+        [
+          15,
+          12
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          30
+        ],
+        [
+          15,
+          30
+        ]
+      ],
+      "cutouts": [],
+      "topMaterial": "concrete-slab",
+      "bottomMaterial": "interior-paint"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "stair-gf-ff",
+      "fromLevelId": "ground",
+      "toLevelId": "first",
+      "bayZone": [
+        15,
+        12,
+        10,
+        18
+      ],
+      "flights": [
+        {
+          "id": "gf-ff-flight-1",
+          "startX": 15.3,
+          "startZ": 15,
+          "endX": 18.2,
+          "endZ": 24,
+          "width": 2.9,
+          "bottomY": 1.5,
+          "topY": 7.25,
+          "risers": 10,
+          "treadDepth": 0.9,
+          "direction": "posZ"
+        },
+        {
+          "id": "gf-ff-flight-2",
+          "startX": 18.6,
+          "startZ": 24,
+          "endX": 21.5,
+          "endZ": 15,
+          "width": 2.9,
+          "bottomY": 7.25,
+          "topY": 13,
+          "risers": 10,
+          "treadDepth": 0.9,
+          "direction": "negZ"
+        }
+      ],
+      "landings": [
+        {
+          "id": "gf-ff-mid-landing",
+          "zone": [
+            15.2,
+            24,
+            6.4,
+            3.8
+          ],
+          "elevation": 7.25,
+          "thickness": 0.5
+        }
+      ],
+      "guardrailHeight": 3.5
+    },
+    {
+      "id": "stair-ff-roof",
+      "fromLevelId": "first",
+      "toLevelId": "roof",
+      "bayZone": [
+        15,
+        12,
+        10,
+        18
+      ],
+      "flights": [
+        {
+          "id": "ff-rf-flight-1",
+          "startX": 15.3,
+          "startZ": 15,
+          "endX": 18.2,
+          "endZ": 23.1,
+          "width": 2.9,
+          "bottomY": 13,
+          "topY": 18.25,
+          "risers": 9,
+          "treadDepth": 0.9,
+          "direction": "posZ"
+        },
+        {
+          "id": "ff-rf-flight-2",
+          "startX": 18.6,
+          "startZ": 23.1,
+          "endX": 21.5,
+          "endZ": 15,
+          "width": 2.9,
+          "bottomY": 18.25,
+          "topY": 23.5,
+          "risers": 9,
+          "treadDepth": 0.9,
+          "direction": "negZ"
+        }
+      ],
+      "landings": [
+        {
+          "id": "ff-rf-mid-landing",
+          "zone": [
+            15.2,
+            23.1,
+            6.4,
+            3.8
+          ],
+          "elevation": 18.25,
+          "thickness": 0.5
+        }
+      ],
+      "guardrailHeight": 3.5
+    }
+  ],
+  "furniture": [
+    {
+      "id": "f-gf-liv-rug",
+      "type": "rug",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        7.5,
+        0.02,
+        9.5
+      ],
+      "rotationY": 0,
+      "size": [
+        9.5,
+        0.05,
+        11.5
+      ],
+      "collidable": false
+    },
+    {
+      "id": "f-gf-liv-sofa",
+      "type": "sectional-sofa",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        4.2,
+        0,
+        9.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        8.5,
+        2.7,
+        5.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-liv-coffee",
+      "type": "coffee-table",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        7.8,
+        0,
+        9.5
+      ],
+      "rotationY": 0,
+      "size": [
+        3.2,
+        1.4,
+        4.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-liv-chair1",
+      "type": "armchair",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        10.8,
+        0,
+        6
+      ],
+      "rotationY": -2.0420352248333655,
+      "size": [
+        2.8,
+        2.7,
+        2.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-liv-chair2",
+      "type": "armchair",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        10.8,
+        0,
+        13
+      ],
+      "rotationY": -1.0995574287564276,
+      "size": [
+        2.8,
+        2.7,
+        2.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-liv-tv",
+      "type": "tv-console",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        13.8,
+        0,
+        14.5
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        5.5,
+        2,
+        1.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-liv-plant",
+      "type": "planter",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        2,
+        0,
+        2.5
+      ],
+      "rotationY": 0,
+      "size": [
+        1.6,
+        4.5,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-liv-chand",
+      "type": "chandelier",
+      "roomId": "gf-living",
+      "levelId": "ground",
+      "position": [
+        7.5,
+        14.5,
+        9
+      ],
+      "rotationY": 0,
+      "size": [
+        4.5,
+        6.5,
+        4.5
+      ],
+      "collidable": false
+    },
+    {
+      "id": "f-gf-foy-console",
+      "type": "tv-console",
+      "roomId": "gf-foyer",
+      "levelId": "ground",
+      "position": [
+        16.2,
+        0,
+        6
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        4,
+        2.6,
+        1.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-foy-plant",
+      "type": "planter",
+      "roomId": "gf-foyer",
+      "levelId": "ground",
+      "position": [
+        23.6,
+        0,
+        1.8
+      ],
+      "rotationY": 0,
+      "size": [
+        1.4,
+        3.8,
+        1.4
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-for-rug",
+      "type": "rug",
+      "roomId": "gf-formal-lounge",
+      "levelId": "ground",
+      "position": [
+        32.5,
+        0.02,
+        9
+      ],
+      "rotationY": 0,
+      "size": [
+        9,
+        0.05,
+        10
+      ],
+      "collidable": false
+    },
+    {
+      "id": "f-gf-for-sofa",
+      "type": "sofa",
+      "roomId": "gf-formal-lounge",
+      "levelId": "ground",
+      "position": [
+        36.8,
+        0,
+        9
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        7.5,
+        2.7,
+        3.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-for-coffee",
+      "type": "coffee-table",
+      "roomId": "gf-formal-lounge",
+      "levelId": "ground",
+      "position": [
+        32.8,
+        0,
+        9
+      ],
+      "rotationY": 0,
+      "size": [
+        2.6,
+        1.4,
+        4.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-for-ch1",
+      "type": "armchair",
+      "roomId": "gf-formal-lounge",
+      "levelId": "ground",
+      "position": [
+        29.2,
+        0,
+        6.2
+      ],
+      "rotationY": 1.0471975511965976,
+      "size": [
+        2.7,
+        2.7,
+        2.7
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-for-ch2",
+      "type": "armchair",
+      "roomId": "gf-formal-lounge",
+      "levelId": "ground",
+      "position": [
+        29.2,
+        0,
+        11.8
+      ],
+      "rotationY": 2.0943951023931953,
+      "size": [
+        2.7,
+        2.7,
+        2.7
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-fam-sofa",
+      "type": "sofa",
+      "roomId": "gf-family-lounge",
+      "levelId": "ground",
+      "position": [
+        4,
+        0,
+        24
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        7,
+        2.6,
+        3
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-fam-coffee",
+      "type": "coffee-table",
+      "roomId": "gf-family-lounge",
+      "levelId": "ground",
+      "position": [
+        7.5,
+        0,
+        24
+      ],
+      "rotationY": 0,
+      "size": [
+        2.2,
+        1.3,
+        3.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-fam-book",
+      "type": "bookshelf",
+      "roomId": "gf-family-lounge",
+      "levelId": "ground",
+      "position": [
+        5,
+        0,
+        29
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        5,
+        7,
+        1.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-table",
+      "type": "dining-table",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        32.5,
+        0,
+        24
+      ],
+      "rotationY": 0,
+      "size": [
+        6.8,
+        2.5,
+        3.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-c1",
+      "type": "dining-chair",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        30.5,
+        0,
+        21.6
+      ],
+      "rotationY": 0,
+      "size": [
+        1.6,
+        3,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-c2",
+      "type": "dining-chair",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        32.5,
+        0,
+        21.6
+      ],
+      "rotationY": 0,
+      "size": [
+        1.6,
+        3,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-c3",
+      "type": "dining-chair",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        34.5,
+        0,
+        21.6
+      ],
+      "rotationY": 0,
+      "size": [
+        1.6,
+        3,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-c4",
+      "type": "dining-chair",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        30.5,
+        0,
+        26.4
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.6,
+        3,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-c5",
+      "type": "dining-chair",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        32.5,
+        0,
+        26.4
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.6,
+        3,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-c6",
+      "type": "dining-chair",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        34.5,
+        0,
+        26.4
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.6,
+        3,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-din-pend",
+      "type": "pendant-light",
+      "roomId": "gf-dining",
+      "levelId": "ground",
+      "position": [
+        32.5,
+        7.5,
+        24
+      ],
+      "rotationY": 0,
+      "size": [
+        4.5,
+        3.5,
+        1.2
+      ],
+      "collidable": false
+    },
+    {
+      "id": "f-gf-gb-bed",
+      "type": "queen-bed",
+      "roomId": "gf-guest-bed",
+      "levelId": "ground",
+      "position": [
+        5.5,
+        0,
+        39.5
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        5.5,
+        3.2,
+        6.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gb-bs1",
+      "type": "bedside-table",
+      "roomId": "gf-guest-bed",
+      "levelId": "ground",
+      "position": [
+        2,
+        0,
+        42.2
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.6,
+        1.8,
+        1.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gb-bs2",
+      "type": "bedside-table",
+      "roomId": "gf-guest-bed",
+      "levelId": "ground",
+      "position": [
+        9,
+        0,
+        42.2
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.6,
+        1.8,
+        1.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gb-ward",
+      "type": "wardrobe",
+      "roomId": "gf-guest-bed",
+      "levelId": "ground",
+      "position": [
+        1.6,
+        0,
+        34
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        6,
+        7.5,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gb-desk",
+      "type": "study-desk",
+      "roomId": "gf-guest-bed",
+      "levelId": "ground",
+      "position": [
+        12.2,
+        0,
+        34.5
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        4.2,
+        2.5,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-ut-wash",
+      "type": "washing-machine",
+      "roomId": "gf-utility",
+      "levelId": "ground",
+      "position": [
+        17,
+        0,
+        35.2
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        2.2,
+        2.9,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-ut-sink",
+      "type": "sink",
+      "roomId": "gf-utility",
+      "levelId": "ground",
+      "position": [
+        20.5,
+        0,
+        35.4
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        2.8,
+        2.9,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gbath-wc",
+      "type": "wc",
+      "roomId": "gf-guest-bath",
+      "levelId": "ground",
+      "position": [
+        22.8,
+        0,
+        42.5
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        1.6,
+        2.6,
+        2.3
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gbath-van",
+      "type": "vanity",
+      "roomId": "gf-guest-bath",
+      "levelId": "ground",
+      "position": [
+        19.5,
+        0,
+        38.4
+      ],
+      "rotationY": 0,
+      "size": [
+        3.2,
+        2.8,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-gbath-shw",
+      "type": "shower",
+      "roomId": "gf-guest-bath",
+      "levelId": "ground",
+      "position": [
+        17.2,
+        0,
+        42.8
+      ],
+      "rotationY": 0,
+      "size": [
+        3.2,
+        7,
+        3.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-kit-cnt1",
+      "type": "kitchen-counter",
+      "roomId": "gf-kitchen",
+      "levelId": "ground",
+      "position": [
+        38.2,
+        0,
+        37.5
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        12,
+        3,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-kit-stove",
+      "type": "stove-chimney",
+      "roomId": "gf-kitchen",
+      "levelId": "ground",
+      "position": [
+        38.2,
+        0,
+        37.5
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        3,
+        8.5,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-kit-cnt2",
+      "type": "kitchen-counter",
+      "roomId": "gf-kitchen",
+      "levelId": "ground",
+      "position": [
+        34.5,
+        0,
+        43.2
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        7.5,
+        3,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-kit-sink",
+      "type": "sink",
+      "roomId": "gf-kitchen",
+      "levelId": "ground",
+      "position": [
+        34.5,
+        0,
+        43.2
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        3,
+        3,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-kit-fridge",
+      "type": "refrigerator",
+      "roomId": "gf-kitchen",
+      "levelId": "ground",
+      "position": [
+        26.8,
+        0,
+        40.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        2.8,
+        6.2,
+        2.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-gf-kit-isl",
+      "type": "kitchen-island",
+      "roomId": "gf-kitchen",
+      "levelId": "ground",
+      "position": [
+        32.2,
+        0,
+        36.5
+      ],
+      "rotationY": 0,
+      "size": [
+        5.5,
+        3,
+        2.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-bal-c1",
+      "type": "outdoor-chair",
+      "roomId": "ff-balcony",
+      "levelId": "first",
+      "position": [
+        19,
+        0,
+        2.6
+      ],
+      "rotationY": 0.5235987755982988,
+      "size": [
+        2.2,
+        2.6,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-bal-tbl",
+      "type": "outdoor-table",
+      "roomId": "ff-balcony",
+      "levelId": "first",
+      "position": [
+        21.5,
+        0,
+        2.6
+      ],
+      "rotationY": 0,
+      "size": [
+        1.8,
+        1.6,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-bal-c2",
+      "type": "outdoor-chair",
+      "roomId": "ff-balcony",
+      "levelId": "first",
+      "position": [
+        24,
+        0,
+        2.6
+      ],
+      "rotationY": -0.5235987755982988,
+      "size": [
+        2.2,
+        2.6,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-bal-pl1",
+      "type": "planter",
+      "roomId": "ff-balcony",
+      "levelId": "first",
+      "position": [
+        16.5,
+        0,
+        1.4
+      ],
+      "rotationY": 0,
+      "size": [
+        1.4,
+        3.2,
+        1.4
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-bal-pl2",
+      "type": "planter",
+      "roomId": "ff-balcony",
+      "levelId": "first",
+      "position": [
+        38.2,
+        0,
+        1.4
+      ],
+      "rotationY": 0,
+      "size": [
+        1.4,
+        3.2,
+        1.4
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mb-bed",
+      "type": "king-bed",
+      "roomId": "ff-master-bed",
+      "levelId": "first",
+      "position": [
+        35,
+        0,
+        12
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        6.5,
+        3.5,
+        7
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mb-bs1",
+      "type": "bedside-table",
+      "roomId": "ff-master-bed",
+      "levelId": "first",
+      "position": [
+        37.8,
+        0,
+        8
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        1.6,
+        1.8,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mb-bs2",
+      "type": "bedside-table",
+      "roomId": "ff-master-bed",
+      "levelId": "first",
+      "position": [
+        37.8,
+        0,
+        16
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        1.6,
+        1.8,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mb-rug",
+      "type": "rug",
+      "roomId": "ff-master-bed",
+      "levelId": "first",
+      "position": [
+        33.5,
+        0.02,
+        12
+      ],
+      "rotationY": 0,
+      "size": [
+        8,
+        0.05,
+        8.5
+      ],
+      "collidable": false
+    },
+    {
+      "id": "f-ff-mb-fan",
+      "type": "ceiling-fan",
+      "roomId": "ff-master-bed",
+      "levelId": "first",
+      "position": [
+        32.5,
+        9,
+        12
+      ],
+      "rotationY": 0,
+      "size": [
+        4.2,
+        1,
+        4.2
+      ],
+      "collidable": false
+    },
+    {
+      "id": "f-ff-dr-w1",
+      "type": "wardrobe",
+      "roomId": "ff-dressing",
+      "levelId": "first",
+      "position": [
+        38.2,
+        0,
+        21
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        4.6,
+        8,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-dr-dt",
+      "type": "dressing-table",
+      "roomId": "ff-dressing",
+      "levelId": "first",
+      "position": [
+        27.5,
+        0,
+        22.4
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        3.6,
+        5.5,
+        1.6
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mbath-van",
+      "type": "vanity",
+      "roomId": "ff-master-bath",
+      "levelId": "first",
+      "position": [
+        30,
+        0,
+        28.4
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        4.5,
+        2.8,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mbath-wc",
+      "type": "wc",
+      "roomId": "ff-master-bath",
+      "levelId": "first",
+      "position": [
+        34.5,
+        0,
+        28
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.6,
+        2.6,
+        2.3
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-mbath-shw",
+      "type": "shower",
+      "roomId": "ff-master-bath",
+      "levelId": "first",
+      "position": [
+        37.5,
+        0,
+        27
+      ],
+      "rotationY": 0,
+      "size": [
+        3.5,
+        7,
+        4.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-fam-sofa",
+      "type": "sofa",
+      "roomId": "ff-family-lounge",
+      "levelId": "first",
+      "position": [
+        4.5,
+        0,
+        24.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        6.8,
+        2.6,
+        3
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-fam-coffee",
+      "type": "coffee-table",
+      "roomId": "ff-family-lounge",
+      "levelId": "first",
+      "position": [
+        8,
+        0,
+        24.5
+      ],
+      "rotationY": 0,
+      "size": [
+        2.2,
+        1.3,
+        3.4
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-b3-bed",
+      "type": "queen-bed",
+      "roomId": "ff-bed-3",
+      "levelId": "first",
+      "position": [
+        5.5,
+        0,
+        39.5
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        5.5,
+        3.2,
+        6.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-b3-ward",
+      "type": "wardrobe",
+      "roomId": "ff-bed-3",
+      "levelId": "first",
+      "position": [
+        1.6,
+        0,
+        34
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        5.5,
+        7.5,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-b3-desk",
+      "type": "study-desk",
+      "roomId": "ff-bed-3",
+      "levelId": "first",
+      "position": [
+        12.5,
+        0,
+        35
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        4,
+        2.5,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-cb-van",
+      "type": "vanity",
+      "roomId": "ff-common-bath",
+      "levelId": "first",
+      "position": [
+        21.8,
+        0,
+        38.4
+      ],
+      "rotationY": 0,
+      "size": [
+        3.2,
+        2.8,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-cb-wc",
+      "type": "wc",
+      "roomId": "ff-common-bath",
+      "levelId": "first",
+      "position": [
+        22.8,
+        0,
+        42.5
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        1.6,
+        2.6,
+        2.3
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-cb-shw",
+      "type": "shower",
+      "roomId": "ff-common-bath",
+      "levelId": "first",
+      "position": [
+        17.2,
+        0,
+        42.8
+      ],
+      "rotationY": 0,
+      "size": [
+        3.2,
+        7,
+        3.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-b4-bed",
+      "type": "queen-bed",
+      "roomId": "ff-bed-4",
+      "levelId": "first",
+      "position": [
+        34.5,
+        0,
+        39.5
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        5.5,
+        3.2,
+        6.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-b4-ward",
+      "type": "wardrobe",
+      "roomId": "ff-bed-4",
+      "levelId": "first",
+      "position": [
+        38.4,
+        0,
+        34
+      ],
+      "rotationY": -1.5707963267948966,
+      "size": [
+        5.5,
+        7.5,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-ff-b4-desk",
+      "type": "study-desk",
+      "roomId": "ff-bed-4",
+      "levelId": "first",
+      "position": [
+        27.5,
+        0,
+        38
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        4,
+        2.5,
+        2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-open-sofa",
+      "type": "outdoor-sofa",
+      "roomId": "rf-open-terrace",
+      "levelId": "roof",
+      "position": [
+        4.5,
+        0,
+        9
+      ],
+      "rotationY": 1.5707963267948966,
+      "size": [
+        6.5,
+        2.6,
+        3
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-open-tbl",
+      "type": "outdoor-table",
+      "roomId": "rf-open-terrace",
+      "levelId": "roof",
+      "position": [
+        8,
+        0,
+        9
+      ],
+      "rotationY": 0,
+      "size": [
+        2.4,
+        1.5,
+        3.4
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-perg-din",
+      "type": "dining-table",
+      "roomId": "rf-pergola",
+      "levelId": "roof",
+      "position": [
+        32.5,
+        0,
+        7.5
+      ],
+      "rotationY": 0,
+      "size": [
+        6,
+        2.5,
+        3.4
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-perg-c1",
+      "type": "outdoor-chair",
+      "roomId": "rf-pergola",
+      "levelId": "roof",
+      "position": [
+        30.8,
+        0,
+        5.2
+      ],
+      "rotationY": 0,
+      "size": [
+        1.8,
+        2.6,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-perg-c2",
+      "type": "outdoor-chair",
+      "roomId": "rf-pergola",
+      "levelId": "roof",
+      "position": [
+        34.2,
+        0,
+        5.2
+      ],
+      "rotationY": 0,
+      "size": [
+        1.8,
+        2.6,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-perg-c3",
+      "type": "outdoor-chair",
+      "roomId": "rf-pergola",
+      "levelId": "roof",
+      "position": [
+        30.8,
+        0,
+        9.8
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.8,
+        2.6,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-perg-c4",
+      "type": "outdoor-chair",
+      "roomId": "rf-pergola",
+      "levelId": "roof",
+      "position": [
+        34.2,
+        0,
+        9.8
+      ],
+      "rotationY": 3.141592653589793,
+      "size": [
+        1.8,
+        2.6,
+        1.8
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-gard-p1",
+      "type": "planter",
+      "roomId": "rf-garden",
+      "levelId": "roof",
+      "position": [
+        2.2,
+        0,
+        32
+      ],
+      "rotationY": 0,
+      "size": [
+        2.2,
+        2.5,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-gard-p2",
+      "type": "planter",
+      "roomId": "rf-garden",
+      "levelId": "roof",
+      "position": [
+        2.2,
+        0,
+        41
+      ],
+      "rotationY": 0,
+      "size": [
+        2.2,
+        2.5,
+        2.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-sol-1",
+      "type": "solar-panel",
+      "roomId": "rf-solar",
+      "levelId": "roof",
+      "position": [
+        29,
+        0,
+        39.5
+      ],
+      "rotationY": 0,
+      "size": [
+        5.5,
+        2.2,
+        7.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-sol-2",
+      "type": "solar-panel",
+      "roomId": "rf-solar",
+      "levelId": "roof",
+      "position": [
+        35.5,
+        0,
+        39.5
+      ],
+      "rotationY": 0,
+      "size": [
+        5.5,
+        2.2,
+        7.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-tank",
+      "type": "water-tank",
+      "roomId": "rf-service",
+      "levelId": "roof",
+      "position": [
+        20,
+        0,
+        41
+      ],
+      "rotationY": 0,
+      "size": [
+        4.5,
+        5,
+        4.5
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-ac1",
+      "type": "ac-unit",
+      "roomId": "rf-service",
+      "levelId": "roof",
+      "position": [
+        16.5,
+        0,
+        36.5
+      ],
+      "rotationY": 0,
+      "size": [
+        2.6,
+        2.4,
+        1.2
+      ],
+      "collidable": true
+    },
+    {
+      "id": "f-rf-ac2",
+      "type": "ac-unit",
+      "roomId": "rf-service",
+      "levelId": "roof",
+      "position": [
+        23.5,
+        0,
+        36.5
+      ],
+      "rotationY": 0,
+      "size": [
+        2.6,
+        2.4,
+        1.2
+      ],
+      "collidable": true
+    }
+  ],
+  "materials": [
+    {
+      "id": "warm-white-plaster",
+      "name": "Warm White Plaster",
+      "color": "#F4F1E8",
+      "roughness": 0.85,
+      "metalness": 0.02,
+      "textureType": "plaster",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "interior-paint",
+      "name": "Warm Interior Matte",
+      "color": "#F7F4EC",
+      "roughness": 0.82,
+      "metalness": 0,
+      "textureType": "plaster",
+      "textureRepeat": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "charcoal-panel",
+      "name": "Charcoal Architectural Panel",
+      "color": "#30363D",
+      "roughness": 0.55,
+      "metalness": 0.15,
+      "textureType": "plaster",
+      "textureRepeat": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "teak-wood",
+      "name": "Natural Teak Cladding",
+      "color": "#A67C52",
+      "roughness": 0.62,
+      "metalness": 0.05,
+      "textureType": "wood-teak",
+      "textureRepeat": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "oak-wood",
+      "name": "Natural Oak",
+      "color": "#C4A484",
+      "roughness": 0.58,
+      "metalness": 0.04,
+      "textureType": "wood-oak",
+      "textureRepeat": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "marble-floor",
+      "name": "Crema Marfil Marble",
+      "color": "#E7E0D5",
+      "roughness": 0.18,
+      "metalness": 0.05,
+      "textureType": "marble",
+      "textureRepeat": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "granite-dark",
+      "name": "Black Galaxy Granite",
+      "color": "#24272B",
+      "roughness": 0.22,
+      "metalness": 0.12,
+      "textureType": "stone",
+      "textureRepeat": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "quartz-white",
+      "name": "Carrara Quartz",
+      "color": "#F2EFE9",
+      "roughness": 0.2,
+      "metalness": 0.05,
+      "textureType": "marble",
+      "textureRepeat": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "concrete-slab",
+      "name": "Architectural Concrete",
+      "color": "#8E9296",
+      "roughness": 0.88,
+      "metalness": 0.04,
+      "textureType": "stone",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "ceramic-tile",
+      "name": "Warm Beige Ceramic Tile",
+      "color": "#D6C5AF",
+      "roughness": 0.35,
+      "metalness": 0.02,
+      "textureType": "tile",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "bathroom-tile",
+      "name": "Anti-Slip Stone Tile",
+      "color": "#B8B3AA",
+      "roughness": 0.68,
+      "metalness": 0.03,
+      "textureType": "tile",
+      "textureRepeat": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "terrace-paver",
+      "name": "Outdoor Terrace Paver",
+      "color": "#C8B9A6",
+      "roughness": 0.78,
+      "metalness": 0.02,
+      "textureType": "pavers",
+      "textureRepeat": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "metal-black",
+      "name": "Powder-Coated Charcoal Metal",
+      "color": "#1F242B",
+      "roughness": 0.38,
+      "metalness": 0.82,
+      "textureType": "none"
+    },
+    {
+      "id": "metal-brushed",
+      "name": "Brushed Steel / Chrome",
+      "color": "#D0D5DD",
+      "roughness": 0.22,
+      "metalness": 0.9,
+      "textureType": "none"
+    },
+    {
+      "id": "glass-arch",
+      "name": "Low-E Architectural Glass",
+      "color": "#A8C8D5",
+      "roughness": 0.06,
+      "metalness": 0.1,
+      "opacity": 0.34,
+      "transparent": true,
+      "textureType": "none"
+    },
+    {
+      "id": "glass-railing",
+      "name": "Toughened Railing Glass",
+      "color": "#B4D4E0",
+      "roughness": 0.08,
+      "metalness": 0.08,
+      "opacity": 0.38,
+      "transparent": true,
+      "textureType": "none"
+    },
+    {
+      "id": "mirror",
+      "name": "Silvered Mirror",
+      "color": "#E2E8F0",
+      "roughness": 0.03,
+      "metalness": 0.96,
+      "textureType": "none"
+    },
+    {
+      "id": "sofa-fabric",
+      "name": "Boucle Sand Fabric",
+      "color": "#D6C5AF",
+      "roughness": 0.92,
+      "metalness": 0,
+      "textureType": "fabric",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "accent-fabric",
+      "name": "Slate Velvet Fabric",
+      "color": "#475569",
+      "roughness": 0.88,
+      "metalness": 0,
+      "textureType": "fabric",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "bed-linen",
+      "name": "Crisp Cotton Linen",
+      "color": "#F5F2EB",
+      "roughness": 0.9,
+      "metalness": 0,
+      "textureType": "fabric",
+      "textureRepeat": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "rug-weave",
+      "name": "Woven Area Rug",
+      "color": "#C9B9A3",
+      "roughness": 0.95,
+      "metalness": 0,
+      "textureType": "fabric",
+      "textureRepeat": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "curtain-sheer",
+      "name": "Linen Drapery",
+      "color": "#EAE5DC",
+      "roughness": 0.85,
+      "metalness": 0,
+      "opacity": 0.88,
+      "transparent": true,
+      "textureType": "fabric",
+      "textureRepeat": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "grass-lawn",
+      "name": "Manicured Lawn",
+      "color": "#77936B",
+      "roughness": 0.92,
+      "metalness": 0,
+      "textureType": "grass",
+      "textureRepeat": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "soil-planter",
+      "name": "Garden Soil",
+      "color": "#4A3B2C",
+      "roughness": 0.95,
+      "metalness": 0,
+      "textureType": "stone",
+      "textureRepeat": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "asphalt-road",
+      "name": "Asphalt Road",
+      "color": "#2B3036",
+      "roughness": 0.88,
+      "metalness": 0.02,
+      "textureType": "asphalt",
+      "textureRepeat": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "driveway-paver",
+      "name": "Driveway Cobble Pavers",
+      "color": "#8A857E",
+      "roughness": 0.78,
+      "metalness": 0.04,
+      "textureType": "pavers",
+      "textureRepeat": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "solar-panel",
+      "name": "Monocrystalline Solar Cell",
+      "color": "#1A2B4C",
+      "roughness": 0.18,
+      "metalness": 0.65,
+      "textureType": "solar",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "stone-cladding",
+      "name": "Natural Grey Stone Cladding",
+      "color": "#6E7378",
+      "roughness": 0.82,
+      "metalness": 0.05,
+      "textureType": "stone",
+      "textureRepeat": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "warm-light",
+      "name": "Warm Architectural LED",
+      "color": "#FFE4B5",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "textureType": "none"
+    }
+  ]
+}
