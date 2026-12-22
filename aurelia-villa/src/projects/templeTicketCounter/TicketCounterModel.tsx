@@ -327,6 +327,7 @@ export const TicketCounterModel: React.FC<TicketCounterModelProps> = ({
     >
       {/* Flat Continuous Ground Surface / Courtyard Apron (Y = 0.00 m throughout public queue area) */}
       <mesh
+        name="courtyard-ground-plane"
         position={[0, -0.02, 0]}
         receiveShadow
         material={mats.get('courtyard')}

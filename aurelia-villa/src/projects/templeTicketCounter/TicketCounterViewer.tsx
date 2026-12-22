@@ -9,6 +9,7 @@ import {
   Camera,
   ChevronDown,
   ChevronUp,
+  Download,
   Eye,
   EyeOff,
   Film,
@@ -31,6 +32,8 @@ import {
   MeasureSegment,
   TicketCounterDimensions,
 } from './TicketCounterDimensions';
+import { ExportModal } from '../../components/ExportModal';
+import { buildTicketCounterDxf, buildTicketCounterMetadata } from '../../engine/export/projectExportSpecs';
 import { resolveTicketCounterMovement } from './ticketCounterCollision';
 import { barrierToSvgPath, getQueueBarrierPaths } from './queueConfig';
 
@@ -284,6 +287,8 @@ export const TicketCounterViewer: React.FC = () => {
   const [helpOpen, setHelpOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [screenshotNonce, setScreenshotNonce] = useState(0);
+  const [exportOpen, setExportOpen] = useState(false);
+  const exportGroupRef = useRef<THREE.Group | null>(null);
   const [dimFilters, setDimFilters] = useState<DimensionFilters>({
     enabled: false,
     overall: true,
@@ -376,28 +381,30 @@ export const TicketCounterViewer: React.FC = () => {
         <pointLight position={[0, 1.98, 0]} intensity={2.6} distance={7} color="#ffe4b5" />
 
         <Suspense fallback={null}>
-          <TicketCounterModel
-            viewMode={viewMode}
-            dollhouseCutY={dollhouseCutY}
-            showFurniture={showFurniture}
-            measureMode={measureMode}
-            onMeasurePick={(pt) => {
-              const p: [number, number, number] = [pt.x, pt.y, pt.z];
-              if (!pendingPoint) {
-                setPendingPoint(p);
-              } else {
-                setMeasureSegments((prev) => [
-                  ...prev,
-                  { id: `m-${Date.now()}-${prev.length}`, a: pendingPoint, b: p },
-                ]);
-                setPendingPoint(null);
-              }
-            }}
-            onFloorDoubleClick={(x, y, z) => {
-              walkPoseRef.current.pos = [x, y, z];
-              setWalkMarker({ pos: [x, y, z], yaw: walkPoseRef.current.yaw });
-            }}
-          />
+          <group ref={exportGroupRef} name="ticket-counter-export-root">
+            <TicketCounterModel
+              viewMode={exportOpen ? 'exterior' : viewMode}
+              dollhouseCutY={dollhouseCutY}
+              showFurniture={exportOpen ? true : showFurniture}
+              measureMode={measureMode}
+              onMeasurePick={(pt) => {
+                const p: [number, number, number] = [pt.x, pt.y, pt.z];
+                if (!pendingPoint) {
+                  setPendingPoint(p);
+                } else {
+                  setMeasureSegments((prev) => [
+                    ...prev,
+                    { id: `m-${Date.now()}-${prev.length}`, a: pendingPoint, b: p },
+                  ]);
+                  setPendingPoint(null);
+                }
+              }}
+              onFloorDoubleClick={(x, y, z) => {
+                walkPoseRef.current.pos = [x, y, z];
+                setWalkMarker({ pos: [x, y, z], yaw: walkPoseRef.current.yaw });
+              }}
+            />
+          </group>
           <TicketCounterDimensions
             filters={dimFilters}
             unit={dimUnit}
@@ -449,6 +456,15 @@ export const TicketCounterViewer: React.FC = () => {
       <div className="fixed top-3.5 right-3.5 z-40 flex items-center gap-2">
         {controlsVisible && (
           <>
+            <button
+              type="button"
+              onClick={() => setExportOpen(true)}
+              aria-label="Export 3D model"
+              title="Export 3D model (GLB, DAE, OBJ, STL, DXF, SketchUp)"
+              className="w-9 h-9 rounded-full bg-[#f2b84b] hover:bg-[#f5c565] text-[#0d1117] border border-[#f2b84b]/60 flex items-center justify-center shadow-lg transition-colors"
+            >
+              <Download className="w-4 h-4" />
+            </button>
             <button
               type="button"
               onClick={() => setScreenshotNonce((n) => n + 1)}
@@ -875,10 +891,24 @@ export const TicketCounterViewer: React.FC = () => {
           <p className="text-slate-300">
             Use <b>Ext / Doll / Plan / Walk / Tour</b> to orbit, slice the gable roof in Dollhouse mode,
             walk through the curved passenger queue lanes on flat ground, enter through the open staff door,
-            or play the 35s Guided Cinematic Tour.
+            or play the 35s Guided Cinematic Tour. Use the amber <b>Export</b> button to download GLB, COLLADA DAE,
+            OBJ, STL, DXF, JSON, or the SketchUp conversion script.
           </p>
         </div>
       )}
+
+      <ExportModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        projectName="Temple Ticket Counter"
+        projectId="VMK-ARCH-002"
+        projectSlug="temple-ticket-counter"
+        scaleToMeters={1.0}
+        isTicketCounter
+        getExportSource={() => exportGroupRef.current}
+        getDxfSpec={buildTicketCounterDxf}
+        getMetadataJson={buildTicketCounterMetadata}
+      />
     </div>
   );
 };

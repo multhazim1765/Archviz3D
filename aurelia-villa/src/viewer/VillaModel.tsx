@@ -12,6 +12,7 @@ import { buildStaircaseGroup } from '../engine/geometry/stairBuilder';
 import { buildFacadeDetailsGroup } from '../engine/geometry/facadeBuilder';
 import { buildLandscapeGroup } from '../engine/geometry/landscapeBuilder';
 import { buildFurnitureItem } from '../engine/furniture/furnitureBuilder';
+import { registerVillaExportGetter } from '../engine/export/villaExportRef';
 
 export const VillaModel: React.FC = () => {
   const config = useViewerStore((s) => s.config);
@@ -23,6 +24,7 @@ export const VillaModel: React.FC = () => {
   const showLabels = useViewerStore((s) => s.showLabels);
   const qualityPreset = useViewerStore((s) => s.qualityPreset);
   const selectRoom = useViewerStore((s) => s.selectRoom);
+  const setWalkthroughPose = useViewerStore((s) => s.setWalkthroughPose);
 
   const quality = useMemo(() => getQualityProfile(qualityPreset), [qualityPreset]);
   const materials = useMemo(() => new MaterialLibrary(config.materials), [config.materials]);
@@ -94,6 +96,28 @@ export const VillaModel: React.FC = () => {
     };
   }, [config, materials, assetMats, quality]);
 
+  // Register unclipped full-building export handle (all levels, regardless of dollhouse/plan view)
+  useEffect(() => {
+    registerVillaExportGetter(() => {
+      const full = new THREE.Group();
+      full.name = 'aurelia-villa-full';
+      for (const lvl of config.levels) {
+        const lg = new THREE.Group();
+        lg.name = `level-${lvl.id}`;
+        if (built.slabsByLevel[lvl.id]) lg.add(built.slabsByLevel[lvl.id].clone(true));
+        if (built.wallsByLevel[lvl.id]) lg.add(built.wallsByLevel[lvl.id].clone(true));
+        if (built.stairsByFromLevel[lvl.id]) lg.add(built.stairsByFromLevel[lvl.id].clone(true));
+        if (built.furnitureByLevel[lvl.id]) lg.add(built.furnitureByLevel[lvl.id].clone(true));
+        full.add(lg);
+      }
+      full.add(built.facade.groundFacade.clone(true));
+      full.add(built.facade.firstFacade.clone(true));
+      full.add(built.facade.roofFacade.clone(true));
+      return full;
+    });
+    return () => registerVillaExportGetter(null);
+  }, [built, config.levels]);
+
   // Apply Dollhouse horizontal clipping plane to both architectural and asset materials
   useEffect(() => {
     const activeLevel = config.levels.find((l) => l.id === activeLevelId);
@@ -128,6 +152,12 @@ export const VillaModel: React.FC = () => {
     selectRoom(roomId, true);
   };
 
+  const handleFloorDoubleClick = (isVoid: boolean | undefined, levelElevation: number) => (e: ThreeEvent<MouseEvent>) => {
+    if (viewMode !== 'walkthrough' || isVoid) return;
+    e.stopPropagation();
+    setWalkthroughPose([e.point.x, levelElevation, e.point.z]);
+  };
+
   return (
     <group name="aurelia-villa-root">
       {showLandscape && <primitive object={built.landscape} />}
@@ -149,30 +179,30 @@ export const VillaModel: React.FC = () => {
       {isLevelVisible('first') && <primitive object={built.facade.firstFacade} />}
       {isLevelVisible('roof') && <primitive object={built.facade.roofFacade} />}
 
-      {/* Interactive floor picking & selected room highlight */}
-      {viewMode !== 'walkthrough' &&
-        activeRooms.map((room) => {
-          const [rx, rz, rw, rd] = room.zone;
-          const lvl = config.levels.find((l) => l.id === room.levelId);
-          const y = (lvl?.elevation ?? 1.5) + 0.08;
-          const isSelected = room.id === selectedRoomId;
-          return (
-            <mesh
-              key={`pick-${room.id}`}
-              position={[rx + rw / 2, y, rz + rd / 2]}
-              rotation={[-Math.PI / 2, 0, 0]}
-              onClick={handleRoomClick(room.id)}
-            >
-              <planeGeometry args={[rw - 0.4, rd - 0.4]} />
-              <meshBasicMaterial
-                color={isSelected ? '#f2b84b' : '#ffffff'}
-                transparent
-                opacity={isSelected ? 0.24 : 0.0}
-                depthWrite={false}
-              />
-            </mesh>
-          );
-        })}
+      {/* Interactive floor picking, double-click walk-to-point & selected room highlight */}
+      {activeRooms.map((room) => {
+        const [rx, rz, rw, rd] = room.zone;
+        const lvl = config.levels.find((l) => l.id === room.levelId);
+        const y = (lvl?.elevation ?? 1.5) + 0.08;
+        const isSelected = viewMode !== 'walkthrough' && room.id === selectedRoomId;
+        return (
+          <mesh
+            key={`pick-${room.id}`}
+            position={[rx + rw / 2, y, rz + rd / 2]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            onClick={handleRoomClick(room.id)}
+            onDoubleClick={handleFloorDoubleClick(room.isVoid, lvl?.elevation ?? 1.5)}
+          >
+            <planeGeometry args={[rw - 0.4, rd - 0.4]} />
+            <meshBasicMaterial
+              color={isSelected ? '#f2b84b' : '#ffffff'}
+              transparent
+              opacity={isSelected ? 0.24 : 0.0}
+              depthWrite={false}
+            />
+          </mesh>
+        );
+      })}
 
       {/* 3D Room Labels for Active Level */}
       {showLabels &&

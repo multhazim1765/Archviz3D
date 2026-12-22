@@ -1,129 +1,52 @@
-import React from 'react';
-import {
-  Armchair,
-  Camera,
-  Eye,
-  EyeOff,
-  HelpCircle,
-  Maximize2,
-  RotateCw,
-  Tag,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { Camera, Download, Eye, EyeOff, HelpCircle } from 'lucide-react';
 import { useViewerStore } from '../store/viewerStore';
-import { CameraPreset } from '../types/house';
 import { Minimap } from './Minimap';
-
-const PRESETS: { id: CameraPreset; label: string }[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'front', label: 'Front' },
-  { id: 'left', label: 'Left' },
-  { id: 'back', label: 'Back' },
-  { id: 'right', label: 'Right' },
-  { id: 'top', label: 'Top' },
-];
+import { ExportModal } from './ExportModal';
+import { getVillaExportGroup } from '../engine/export/villaExportRef';
+import { buildAureliaVillaDxf, buildAureliaVillaMetadata } from '../engine/export/projectExportSpecs';
+import { FEET_TO_METERS } from '../utils/units';
 
 export const FloatingControls: React.FC = () => {
-  const viewMode = useViewerStore((s) => s.viewMode);
-  const triggerCameraPreset = useViewerStore((s) => s.triggerCameraPreset);
-  const showFurniture = useViewerStore((s) => s.showFurniture);
-  const toggleFurniture = useViewerStore((s) => s.toggleFurniture);
-  const showLabels = useViewerStore((s) => s.showLabels);
-  const toggleLabels = useViewerStore((s) => s.toggleLabels);
-  const autoRotate = useViewerStore((s) => s.autoRotate);
-  const toggleAutoRotate = useViewerStore((s) => s.toggleAutoRotate);
+  const config = useViewerStore((s) => s.config);
   const controlsVisible = useViewerStore((s) => s.controlsVisible);
   const toggleControlsVisible = useViewerStore((s) => s.toggleControlsVisible);
   const requestScreenshot = useViewerStore((s) => s.requestScreenshot);
   const setHelpDialogOpen = useViewerStore((s) => s.setHelpDialogOpen);
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
-  };
+  const [exportOpen, setExportOpen] = useState(false);
 
   return (
     <>
-      {/* Top-right Quick Toolbar (always accessible, including Hide/Show toggle) */}
-      <div className="fixed top-[116px] right-4 z-20 flex flex-wrap items-center justify-end gap-1.5">
+      {/* Top-right circular icon buttons (matching reference style) */}
+      <div className="fixed top-3.5 right-3.5 z-40 flex items-center gap-2">
         {controlsVisible && (
           <>
             <button
               type="button"
-              onClick={toggleFurniture}
-              title="Toggle Furniture (F)"
-              aria-label="Toggle furniture visibility"
-              className={`min-h-[38px] px-2.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 backdrop-blur-md transition-colors ${
-                showFurniture
-                  ? 'bg-[#131922]/90 text-[#f2b84b] border-[#f2b84b]/60'
-                  : 'bg-[#131922]/80 text-slate-400 border-slate-700'
-              }`}
+              onClick={() => setExportOpen(true)}
+              title="Export 3D model (GLB, DAE, OBJ, STL, DXF, SketchUp)"
+              aria-label="Export 3D model"
+              className="w-9 h-9 rounded-full bg-[#f2b84b] hover:bg-[#f5c565] text-[#0d1117] border border-[#f2b84b]/60 flex items-center justify-center shadow-lg transition-colors"
             >
-              <Armchair className="w-4 h-4" />
-              <span className="hidden lg:inline">Furniture</span>
+              <Download className="w-4 h-4" />
             </button>
-
-            <button
-              type="button"
-              onClick={toggleLabels}
-              title="Toggle Room Labels (L)"
-              aria-label="Toggle room labels"
-              className={`min-h-[38px] px-2.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 backdrop-blur-md transition-colors ${
-                showLabels
-                  ? 'bg-[#131922]/90 text-[#f2b84b] border-[#f2b84b]/60'
-                  : 'bg-[#131922]/80 text-slate-400 border-slate-700'
-              }`}
-            >
-              <Tag className="w-4 h-4" />
-              <span className="hidden lg:inline">Labels</span>
-            </button>
-
-            {viewMode !== 'walkthrough' && viewMode !== 'plan' && (
-              <button
-                type="button"
-                onClick={toggleAutoRotate}
-                title="Toggle Auto-Rotate (R)"
-                aria-label="Toggle auto-rotation"
-                className={`min-h-[38px] px-2.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 backdrop-blur-md transition-colors ${
-                  autoRotate
-                    ? 'bg-[#f2b84b] text-[#0d1117] border-[#f2b84b]'
-                    : 'bg-[#131922]/80 text-slate-300 border-slate-700'
-                }`}
-              >
-                <RotateCw className="w-4 h-4" />
-                <span className="hidden lg:inline">Rotate</span>
-              </button>
-            )}
 
             <button
               type="button"
               onClick={requestScreenshot}
-              title="Export PNG Screenshot"
+              title="Save this view as PNG"
               aria-label="Export PNG screenshot"
-              className="min-h-[38px] px-2.5 rounded-lg bg-[#131922]/90 hover:border-[#f2b84b] text-slate-200 border border-slate-700 text-xs font-medium flex items-center gap-1.5 backdrop-blur-md"
+              className="w-9 h-9 rounded-full bg-[#161b22]/90 hover:bg-[#1f2733] text-slate-200 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-lg transition-colors"
             >
-              <Camera className="w-4 h-4 text-[#f2b84b]" />
-              <span className="hidden lg:inline">PNG</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              title="Fullscreen"
-              aria-label="Toggle fullscreen"
-              className="min-h-[38px] px-2.5 rounded-lg bg-[#131922]/90 hover:border-[#f2b84b] text-slate-200 border border-slate-700 text-xs flex items-center backdrop-blur-md"
-            >
-              <Maximize2 className="w-4 h-4" />
+              <Camera className="w-4 h-4" />
             </button>
 
             <button
               type="button"
               onClick={() => setHelpDialogOpen(true)}
-              title="Keyboard Shortcuts & Help"
+              title="How to explore"
               aria-label="Open help"
-              className="min-h-[38px] px-2.5 rounded-lg bg-[#131922]/90 hover:border-[#f2b84b] text-slate-200 border border-slate-700 text-xs flex items-center backdrop-blur-md"
+              className="w-9 h-9 rounded-full bg-[#161b22]/90 hover:bg-[#1f2733] text-slate-200 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-lg transition-colors"
             >
               <HelpCircle className="w-4 h-4" />
             </button>
@@ -133,37 +56,32 @@ export const FloatingControls: React.FC = () => {
         <button
           type="button"
           onClick={toggleControlsVisible}
-          title={controlsVisible ? 'Hide Controls' : 'Show Controls'}
+          title={controlsVisible ? 'Hide controls' : 'Show controls'}
           aria-label={controlsVisible ? 'Hide controls' : 'Show controls'}
-          className="min-h-[38px] px-2.5 rounded-lg bg-[#131922]/90 hover:border-[#f2b84b] text-slate-200 border border-slate-700 text-xs flex items-center gap-1 backdrop-blur-md"
+          className="w-9 h-9 rounded-full bg-[#161b22]/85 hover:bg-[#1f2733] text-slate-200 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-lg transition-colors"
         >
           {controlsVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          <span className="hidden sm:inline">{controlsVisible ? 'Hide UI' : 'Show UI'}</span>
         </button>
       </div>
 
-      {/* Bottom-right Minimap (Desktop) */}
+      {/* Bottom-right Minimap */}
       {controlsVisible && (
-        <div className="hidden md:block fixed bottom-4 right-4 z-20">
+        <div className="hidden md:block fixed bottom-3.5 right-3.5 z-30">
           <Minimap />
         </div>
       )}
 
-      {/* Bottom-center Camera Presets (when not in walkthrough or plan) */}
-      {controlsVisible && viewMode !== 'walkthrough' && viewMode !== 'plan' && (
-        <div className="hidden md:flex fixed bottom-4 left-1/2 -translate-x-1/2 z-20 items-center gap-1 bg-[#131922]/90 border border-slate-700/80 rounded-xl p-1 shadow-xl backdrop-blur-md">
-          {PRESETS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => triggerCameraPreset(p.id)}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-[#f2b84b] transition-colors"
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-      )}
+      <ExportModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        projectName={config.project.name}
+        projectId={config.project.id}
+        projectSlug="aurelia-villa"
+        scaleToMeters={FEET_TO_METERS}
+        getExportSource={getVillaExportGroup}
+        getDxfSpec={() => buildAureliaVillaDxf(config)}
+        getMetadataJson={() => buildAureliaVillaMetadata(config)}
+      />
     </>
   );
 };
