@@ -1,0 +1,23 @@
+{
+  "projectId": "VMK-ARCH-002",
+  "name": "Temple Ticket Counter",
+  "category": "Institutional / Temple Infrastructure",
+  "units": "meters",
+  "areaNote": "4.41 m² internal (provisional, pending DXF verification)",
+  "levels": [
+    {
+      "id": "ground",
+      "name": "Ground Level",
+      "elevation": 0.30,
+      "eaveHeight": 1.00,
+      "ridgeHeight": 3.00
+    }
+  ],
+  "features": [
+    "2.10 × 2.10 m internal room (4.41 m²), 0.20 m walls, 2.50 × 2.50 m external room",
+    "Continuous sloping concrete gable roof (1.00 m eave → 3.00 m ridge FFL, 2.00 m rise, 47.23°)",
+    "Four 0.20 × 0.20 m corner pillars integrated at masonry room corners",
+    "Flat internal collar ceiling (+2.18 m FFL) clearing 1.80 m arched windows & staff door",
+    "Three curved passenger queue barriers & two 0.15 m riser staff steps"
+  ]
+}

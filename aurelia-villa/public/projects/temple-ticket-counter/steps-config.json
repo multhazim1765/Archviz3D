@@ -1,0 +1,16 @@
+{
+  "units": "meters",
+  "serviceSteps": null,
+  "note": "No steps exist on the public service side (flat Y = 0.00 m ground with 3 curved passenger queue barriers in queue-config.json).",
+  "staffSteps": {
+    "stepCount": 2,
+    "riserHeight": 0.15,
+    "combinedRise": 0.30,
+    "width": 1.16,
+    "treadDepth": 0.35,
+    "steps": [
+      { "id": "staff-step-lower", "zRange": [1.55, 1.90], "topY": 0.15 },
+      { "id": "staff-step-upper", "zRange": [1.20, 1.55], "topY": 0.30 }
+    ]
+  }
+}

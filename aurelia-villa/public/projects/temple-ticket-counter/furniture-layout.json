@@ -1,0 +1,11 @@
+{
+  "units": "meters",
+  "furniture": [
+    { "id": "staff-counter", "type": "counter", "position": [0, 0.30, -0.82], "size": [1.96, 0.76, 0.52] },
+    { "id": "pos-left", "type": "monitor", "position": [-0.48, 1.06, -0.82], "size": [0.42, 0.34, 0.16] },
+    { "id": "pos-right", "type": "monitor", "position": [0.48, 1.06, -0.82], "size": [0.42, 0.34, 0.16] },
+    { "id": "ticket-printer", "type": "printer", "position": [0, 1.06, -0.80], "size": [0.24, 0.18, 0.24] },
+    { "id": "chair-left", "type": "chair", "position": [-0.48, 0.30, -0.28], "size": [0.42, 0.82, 0.42] },
+    { "id": "chair-right", "type": "chair", "position": [0.48, 0.30, -0.28], "size": [0.42, 0.82, 0.42] }
+  ]
+}

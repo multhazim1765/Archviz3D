@@ -6,6 +6,7 @@
     { "source": "/solaris", "destination": "/solaris/index.html" },
     { "source": "/solaris/", "destination": "/solaris/index.html" },
     { "source": "/aurelia", "destination": "/index.html" },
-    { "source": "/aurelia/", "destination": "/index.html" }
+    { "source": "/aurelia/", "destination": "/index.html" },
+    { "source": "/projects/:path*", "destination": "/index.html" }
   ]
 }

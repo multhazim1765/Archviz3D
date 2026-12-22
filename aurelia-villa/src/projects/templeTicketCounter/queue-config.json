@@ -1,0 +1,32 @@
+{
+  "units": "meters",
+  "description": "Three concentric curved passenger queue division barriers derived from the three blue curved lines in image.webp. Exact railing height, thickness, post spacing, and material are provisional and editable.",
+  "isProvisional": true,
+  "railing": {
+    "height": 0.92,
+    "midRailHeight": 0.48,
+    "topRailRadius": 0.025,
+    "midRailRadius": 0.018,
+    "postRadius": 0.022,
+    "basePlateSize": 0.09,
+    "basePlateHeight": 0.016,
+    "postSpacing": 0.65,
+    "materialId": "queue-steel"
+  },
+  "geometry": {
+    "startZ": -1.35,
+    "curveStartZ": -2.75,
+    "curveCenterX": -1.42,
+    "endX": -2.2,
+    "curveSegments": 20,
+    "barriers": [
+      { "id": "queue-inner", "label": "Inner (Left) Barrier", "xStart": -0.92, "curveRadius": 0.50 },
+      { "id": "queue-middle", "label": "Center Divider", "xStart": 0.00, "curveRadius": 1.42 },
+      { "id": "queue-outer", "label": "Outer (Right) Barrier", "xStart": 0.92, "curveRadius": 2.34 }
+    ]
+  },
+  "lanes": [
+    { "id": "lane-left", "targetWindow": "win-left", "clearWidth": 0.92, "centerX": -0.46 },
+    { "id": "lane-right", "targetWindow": "win-right", "clearWidth": 0.92, "centerX": 0.46 }
+  ]
+}

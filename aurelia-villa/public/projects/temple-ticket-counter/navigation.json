@@ -1,0 +1,12 @@
+{
+  "units": "meters",
+  "eyeHeight": 1.62,
+  "playerRadius": 0.20,
+  "walkSpeed": 2.0,
+  "sprintSpeed": 3.2,
+  "spawns": {
+    "exterior": [0.0, 0.0, -3.4],
+    "interior": [0.0, 0.30, 0.45],
+    "serviceLanding": [0.0, 0.30, -1.65]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "units": "meters",
+  "internalWidth": 2.10,
+  "internalDepth": 2.10,
+  "wallThickness": 0.20,
+  "externalWidth": 2.50,
+  "externalDepth": 2.50,
+  "plinthHeight": 0.30,
+  "sideWallHeight": 1.00,
+  "ridgeHeight": 3.00,
+  "wallProjections": {
+    "description": "Separate 0.60 m (600 mm) left & right wall projections (NOT roof projection)",
+    "projectionEachSide": 0.60,
+    "leftRangeX": [-1.85, -1.25],
+    "rightRangeX": [1.25, 1.85],
+    "totalWallSpanX": 3.70,
+    "depthRangeZ": [-1.25, 1.25],
+    "wallThickness": 0.20,
+    "outerTopWorldY": 1.579,
+    "innerTopWorldY": 2.137
+  },
+  "roof": {
+    "type": "continuous-gable-slab-symmetrical-0.90m",
+    "materialId": "smooth-concrete",
+    "hasTiles": false,
+    "sideRoofOverhangX": 0.00,
+    "frontRoofProjectionZ": 0.90,
+    "rearRoofProjectionZ": 0.90,
+    "totalAdditionalDepth": 1.80,
+    "outerRangeX": [-1.85, 1.85],
+    "outerRangeZ": [-2.15, 2.15],
+    "overallRoofWidth": 3.70,
+    "overallRoofDepth": 4.30,
+    "thickness": 0.09,
+    "outerEaveAboveFFL": 1.00,
+    "ridgeAboveFFL": 3.00,
+    "verticalRise": 2.00,
+    "pitchDegrees": 47.23
+  },
+  "interiorFlatCeiling": {
+    "elevationAboveFFL": 2.18,
+    "elevationWorldY": 2.48,
+    "width": 1.48,
+    "thickness": 0.06,
+    "clearsOpenings": true
+  },
+  "cornerPillars": {
+    "count": 4,
+    "width": 0.20,
+    "depth": 0.20,
+    "location": "room-corners-2.50x2.50m",
+    "positions": [
+      { "id": "pillar-front-left", "x": [-1.25, -1.05], "z": [-1.25, -1.05] },
+      { "id": "pillar-rear-left", "x": [-1.25, -1.05], "z": [1.05, 1.25] },
+      { "id": "pillar-front-right", "x": [1.05, 1.25], "z": [-1.25, -1.05] },
+      { "id": "pillar-rear-right", "x": [1.05, 1.25], "z": [1.05, 1.25] }
+    ],
+    "materialId": "smooth-concrete"
+  },
+  "openings": {
+    "serviceWindows": [
+      { "id": "win-left", "centerX": -0.48, "width": 0.68, "sillY": 0.85, "springY": 1.55, "archRadius": 0.34, "exteriorLedge": false },
+      { "id": "win-right", "centerX": 0.48, "width": 0.68, "sillY": 0.85, "springY": 1.55, "archRadius": 0.34, "exteriorLedge": false }
+    ],
+    "staffDoor": {
+      "id": "staff-door",
+      "centerX": 0.0,
+      "width": 0.85,
+      "height": 1.95,
+      "openAngleRad": 1.15
+    }
+  }
+}

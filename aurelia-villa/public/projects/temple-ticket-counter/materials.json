@@ -1,0 +1,12 @@
+{
+  "materials": [
+    { "id": "terracotta-tile", "name": "Terracotta Roof Tiles", "color": "#B85B37", "roughness": 0.72, "metalness": 0.04 },
+    { "id": "ivory-plaster", "name": "Warm Ivory Plaster", "color": "#EADDC6", "roughness": 0.86, "metalness": 0.02 },
+    { "id": "teak-wood", "name": "Natural Teak Wood", "color": "#765237", "roughness": 0.58, "metalness": 0.04 },
+    { "id": "dark-granite", "name": "Dark Granite Counter (Interior)", "color": "#454343", "roughness": 0.24, "metalness": 0.12 },
+    { "id": "stone-floor", "name": "Neutral Stone Floor", "color": "#B4AA9B", "roughness": 0.62, "metalness": 0.03 },
+    { "id": "dark-plinth", "name": "Dark Grey Plinth", "color": "#4F4F4C", "roughness": 0.78, "metalness": 0.05 },
+    { "id": "black-metal", "name": "Black Metal Hardware", "color": "#292929", "roughness": 0.35, "metalness": 0.82 },
+    { "id": "queue-steel", "name": "Queue Barrier Brushed Steel (Provisional)", "color": "#7C8794", "roughness": 0.32, "metalness": 0.78 }
+  ]
+}

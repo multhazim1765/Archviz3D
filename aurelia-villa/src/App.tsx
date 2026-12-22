@@ -1,17 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TopBanners } from './components/TopBanners';
 import { Viewport3D } from './viewer/Viewport3D';
 import { ControlPanel } from './components/ControlPanel';
 import { FloatingControls } from './components/FloatingControls';
 import { MobileJoystick } from './components/MobileJoystick';
 import { HelpDialog } from './components/HelpDialog';
-import { ShowcaseHome } from './components/ShowcaseHome';
+import { ProjectGallery } from './pages/ProjectGallery';
+import { TicketCounterViewer } from './projects/templeTicketCounter/TicketCounterViewer';
+import { findProjectByPath } from './projects/projectRegistry';
 import { useViewerStore } from './store/viewerStore';
 
 export const App: React.FC = () => {
   const helpDialogOpen = useViewerStore((s) => s.helpDialogOpen);
-  const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
-  const isAurelia = path === '/aurelia';
+  const path = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const activeProject = findProjectByPath(path);
+  const isAurelia = activeProject?.slug === 'aurelia-villa';
+  const isTicketCounter = activeProject?.slug === 'temple-ticket-counter';
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!isAurelia) return;
+    const t = setTimeout(() => setLoading(false), 600);
+    return () => clearTimeout(t);
+  }, [isAurelia]);
 
   useEffect(() => {
     if (!isAurelia) return;
@@ -22,9 +33,7 @@ export const App: React.FC = () => {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
         return;
       }
-      if (helpDialogOpen) {
-        return;
-      }
+      if (helpDialogOpen) return;
 
       const store = useViewerStore.getState();
       switch (e.key) {
@@ -76,24 +85,35 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isAurelia, helpDialogOpen]);
 
+  if (isTicketCounter) {
+    return <TicketCounterViewer />;
+  }
+
   if (!isAurelia) {
-    return <ShowcaseHome />;
+    return <ProjectGallery />;
   }
 
   return (
-    <div className="w-full h-full bg-[#0d1117] text-slate-100 overflow-hidden">
-      <TopBanners />
-
-      {/* Main 3D Viewport starting at exactly 102px */}
-      <main
-        className="relative w-full mt-[102px]"
-        style={{ height: 'calc(100dvh - 102px)' }}
-      >
+    <div className="relative w-screen h-dvh bg-[#0d1117] text-slate-100 overflow-hidden">
+      <main className="relative w-full h-full">
         <Viewport3D />
+        <TopBanners />
         <ControlPanel />
         <FloatingControls />
         <MobileJoystick />
       </main>
+
+      {loading && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed inset-0 z-[100] bg-gradient-to-br from-[#161b22] via-[#0d1117] to-[#11161d] flex flex-col items-center justify-center gap-3 transition-opacity"
+        >
+          <div className="w-10 h-10 rounded-full border-2 border-white/15 border-t-[#f2b84b] animate-spin" />
+          <p className="text-sm font-bold tracking-widest uppercase text-white">The Aurelia Villa</p>
+          <p className="text-xs text-slate-400">Preparing textures &amp; 3D geometry…</p>
+        </div>
+      )}
 
       <HelpDialog />
     </div>
