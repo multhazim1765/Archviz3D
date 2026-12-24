@@ -105,6 +105,17 @@ const SCHEMA_STATEMENTS = [
     INDEX idx_audit_action (action),
     INDEX idx_audit_created (createdAt)
   )`,
+  `CREATE TABLE IF NOT EXISTS \`activation_tokens\` (
+    id VARCHAR(64) PRIMARY KEY,
+    token_hash VARCHAR(64) NOT NULL UNIQUE,
+    user_id VARCHAR(64) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    project_id VARCHAR(64) NULL,
+    expiresAt DATETIME(3) NOT NULL,
+    usedAt DATETIME(3) NULL,
+    createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    INDEX idx_act_user (user_id)
+  )`,
 ];
 
 const SEED_PROJECTS = [

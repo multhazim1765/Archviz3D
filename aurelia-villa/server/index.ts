@@ -3,8 +3,65 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express, { Request, Response } from 'express';
 import { fromNodeHeaders, toNodeHandler } from 'better-auth/node';
-import { getDbPool, isAuthConfigured, isDbConfigured, isResendConfigured } from './db.js';
+import { hashPassword } from 'better-auth/crypto';
+import { Resend } from 'resend';
+import { getDbPool, isAuthConfigured, isDbConfigured, isEnvSet, isResendConfigured } from './db.js';
 import { checkOtpCooldown, getAuth } from './auth.js';
+import { buildActivationEmailHtml, buildAdminRequestNotifyHtml } from './emailTemplates.js';
+
+const resendClient = isResendConfigured() ? new Resend(process.env.RESEND_API_KEY) : null;
+
+function getAppBaseUrl(req?: Request): string {
+  if (process.env.BETTER_AUTH_URL && !process.env.BETTER_AUTH_URL.includes('YOUR_')) {
+    return process.env.BETTER_AUTH_URL.replace(/\/+$/, '');
+  }
+  const proto = (req?.headers['x-forwarded-proto'] as string) || 'http';
+  const host = (req?.headers['x-forwarded-host'] as string) || req?.headers.host || 'localhost:5173';
+  return `${proto}://${host}`;
+}
+
+async function createAndSendActivationLink(params: {
+  userId: string;
+  email: string;
+  userName: string;
+  projectId: string | null;
+  projectName: string;
+  baseUrl: string;
+  isAdminSetup?: boolean;
+}): Promise<boolean> {
+  if (!isDbConfigured() || !resendClient) return false;
+  const rawToken = crypto.randomBytes(32).toString('hex');
+  const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+  const pool = getDbPool();
+
+  await pool.query(
+    `INSERT INTO \`activation_tokens\` (id, token_hash, user_id, email, project_id, expiresAt)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [crypto.randomUUID(), tokenHash, params.userId, params.email, params.projectId, expiresAt]
+  );
+
+  const activationUrl = `${params.baseUrl}/activate?token=${encodeURIComponent(rawToken)}`;
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'VMAKITEC ArchViz <archviz@vmakitec.tech>';
+  const { error } = await resendClient.emails.send({
+    from: fromEmail,
+    to: [params.email],
+    subject: params.isAdminSetup
+      ? 'Set your Administrator Password — VMAKITEC ArchViz 3D'
+      : `Access Approved: Activate your account for ${params.projectName}`,
+    html: buildActivationEmailHtml({
+      userName: params.userName,
+      projectName: params.projectName,
+      activationUrl,
+      isAdminSetup: params.isAdminSetup,
+    }),
+  });
+  if (error) {
+    console.error('[Resend Activation Email Error]', error.message);
+    return false;
+  }
+  return true;
+}
 
 const app = express();
 const PORT = Number(process.env.API_PORT || 3001);
@@ -284,7 +341,139 @@ app.post('/api/access-requests', async (req: Request, res: Response) => {
     [id, user.id, projectId, name, user.email, reason]
   );
   await logAudit(user, 'ACCESS_REQUEST_CREATED', 'project', projectId, { requestId: id }, req);
-  res.status(201).json({ id, status: 'PENDING' });
+
+  // Notify Administrator (ADMIN_EMAIL) immediately via Resend
+  let adminNotified = false;
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim();
+  if (resendClient && isEnvSet(adminEmail)) {
+    const [pRows] = await pool.query('SELECT name FROM `projects` WHERE id = ?', [projectId]);
+    const projName = (pRows as { name: string }[])[0]?.name || projectId;
+    const baseUrl = getAppBaseUrl(req);
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'VMAKITEC ArchViz <archviz@vmakitec.tech>';
+    const { error } = await resendClient.emails.send({
+      from: fromEmail,
+      to: [adminEmail],
+      subject: `New Access Request: ${name} → ${projName}`,
+      html: buildAdminRequestNotifyHtml({
+        requesterName: name,
+        requesterEmail: user.email,
+        projectName: projName,
+        projectId,
+        reason,
+        adminUrl: `${baseUrl}/admin`,
+      }),
+    });
+    adminNotified = !error;
+    if (error) console.error('[Resend Admin Notify Error]', error.message);
+  }
+
+  res.status(201).json({ id, status: 'PENDING', adminNotified });
+});
+
+// Public endpoint: Allows ADMIN_EMAIL to receive a secure one-time password setup link
+app.post('/api/auth-ext/admin-send-setup', async (req: Request, res: Response) => {
+  if (!isDbConfigured()) {
+    res.status(503).json({ error: 'Database not configured.' });
+    return;
+  }
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  if (!email || !adminEmail || email !== adminEmail) {
+    // Generic message prevents account enumeration
+    res.json({ ok: true, message: 'If this matches the authorized administrator email, a setup link has been sent.' });
+    return;
+  }
+  const pool = getDbPool();
+  const [rows] = await pool.query('SELECT id, name, email FROM `user` WHERE LOWER(email) = ?', [adminEmail]);
+  const list = rows as { id: string; name: string; email: string }[];
+  if (list.length > 0) {
+    await createAndSendActivationLink({
+      userId: list[0].id,
+      email: list[0].email,
+      userName: list[0].name || 'Administrator',
+      projectId: null,
+      projectName: 'VMAKITEC ArchViz Admin Console',
+      baseUrl: getAppBaseUrl(req),
+      isAdminSetup: true,
+    });
+  }
+  res.json({ ok: true, message: 'If this matches the authorized administrator email, a setup link has been sent.' });
+});
+
+// Public endpoint: Activate account & set password using single-use 24h token
+app.post('/api/auth-ext/activate', async (req: Request, res: Response) => {
+  if (!isDbConfigured()) {
+    res.status(503).json({ error: 'Database not configured.' });
+    return;
+  }
+  const rawToken = String(req.body?.token || '').trim();
+  const password = String(req.body?.password || '');
+  if (!rawToken || password.length < 8) {
+    res.status(400).json({ error: 'Invalid link or password shorter than 8 characters.' });
+    return;
+  }
+
+  const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+  const pool = getDbPool();
+  const [rows] = await pool.query(
+    'SELECT * FROM `activation_tokens` WHERE token_hash = ? LIMIT 1',
+    [tokenHash]
+  );
+  const list = rows as {
+    id: string;
+    user_id: string;
+    email: string;
+    project_id: string | null;
+    expiresAt: string;
+    usedAt: string | null;
+  }[];
+  if (list.length === 0) {
+    res.status(400).json({ error: 'Activation link is invalid or has expired.' });
+    return;
+  }
+  const tok = list[0];
+  if (tok.usedAt) {
+    res.status(400).json({ error: 'This activation link has already been used.' });
+    return;
+  }
+  if (new Date(tok.expiresAt).getTime() < Date.now()) {
+    res.status(400).json({ error: 'This activation link has expired. Ask the administrator to resend it.' });
+    return;
+  }
+
+  const hashed = await hashPassword(password);
+  const [existingAcc] = await pool.query(
+    `SELECT id FROM \`account\` WHERE userId = ? AND providerId = 'credential' LIMIT 1`,
+    [tok.user_id]
+  );
+  if ((existingAcc as { id: string }[]).length > 0) {
+    await pool.query(
+      `UPDATE \`account\` SET password = ?, updatedAt = CURRENT_TIMESTAMP(3) WHERE userId = ? AND providerId = 'credential'`,
+      [hashed, tok.user_id]
+    );
+  } else {
+    await pool.query(
+      `INSERT INTO \`account\` (id, accountId, providerId, userId, password) VALUES (?, ?, 'credential', ?, ?)`,
+      [crypto.randomUUID(), tok.user_id, tok.user_id, hashed]
+    );
+  }
+
+  await pool.query('UPDATE `user` SET emailVerified = TRUE WHERE id = ?', [tok.user_id]);
+  await pool.query('UPDATE `activation_tokens` SET usedAt = CURRENT_TIMESTAMP(3) WHERE id = ?', [tok.id]);
+  await logAudit(
+    { id: tok.user_id, name: tok.email, email: tok.email, role: 'user', emailVerified: true },
+    'USER_ACTIVATED_PASSWORD',
+    'user',
+    tok.user_id,
+    { projectId: tok.project_id },
+    req
+  );
+
+  res.json({
+    ok: true,
+    email: tok.email,
+    redirectTo: tok.project_id === 'VMK-ARCH-002' ? '/projects/temple-ticket-counter' : '/dashboard',
+  });
 });
 
 app.get('/api/access-requests/mine', async (req: Request, res: Response) => {
@@ -396,6 +585,7 @@ app.post('/api/admin/access-requests/:id/decide', async (req: Request, res: Resp
     [decision, admin.id, reviewNote || null, ar.id]
   );
 
+  let activationEmailSent = false;
   if (decision === 'APPROVED') {
     const allowedPerms = ['VIEW', 'EDIT', 'EXPORT', 'MANAGE'];
     for (const p of permissions) {
@@ -407,14 +597,53 @@ app.post('/api/admin/access-requests/:id/decide', async (req: Request, res: Resp
         [crypto.randomUUID(), ar.user_id, ar.project_id, p, admin.id]
       );
     }
+
+    const [pRows] = await pool.query('SELECT name FROM `projects` WHERE id = ?', [ar.project_id]);
+    const projName = (pRows as { name: string }[])[0]?.name || ar.project_id;
+    const [uRows] = await pool.query('SELECT name FROM `user` WHERE id = ?', [ar.user_id]);
+    const uName = (uRows as { name: string }[])[0]?.name || ar.requester_email;
+    activationEmailSent = await createAndSendActivationLink({
+      userId: ar.user_id,
+      email: ar.requester_email,
+      userName: uName,
+      projectId: ar.project_id,
+      projectName: projName,
+      baseUrl: getAppBaseUrl(req),
+    });
   }
 
   await logAudit(admin, `ACCESS_REQUEST_${decision}`, 'access_request', ar.id, {
     targetUser: ar.requester_email,
     projectId: ar.project_id,
     permissions: decision === 'APPROVED' ? permissions : [],
+    activationEmailSent,
   }, req);
-  res.json({ ok: true, status: decision });
+  res.json({ ok: true, status: decision, activationEmailSent });
+});
+
+app.post('/api/admin/access-requests/:id/resend-activation', async (req: Request, res: Response) => {
+  const admin = await requireAdmin(req, res);
+  if (!admin) return;
+  const pool = getDbPool();
+  const [rows] = await pool.query('SELECT * FROM `access_requests` WHERE id = ?', [req.params.id]);
+  const list = rows as { id: string; user_id: string; project_id: string; requester_email: string; requester_name: string }[];
+  if (list.length === 0) {
+    res.status(404).json({ error: 'Request not found.' });
+    return;
+  }
+  const ar = list[0];
+  const [pRows] = await pool.query('SELECT name FROM `projects` WHERE id = ?', [ar.project_id]);
+  const projName = (pRows as { name: string }[])[0]?.name || ar.project_id;
+  const sent = await createAndSendActivationLink({
+    userId: ar.user_id,
+    email: ar.requester_email,
+    userName: ar.requester_name,
+    projectId: ar.project_id,
+    projectName: projName,
+    baseUrl: getAppBaseUrl(req),
+  });
+  await logAudit(admin, 'ACTIVATION_EMAIL_RESENT', 'access_request', ar.id, { targetUser: ar.requester_email, sent }, req);
+  res.json({ ok: sent });
 });
 
 app.get('/api/admin/permissions', async (req: Request, res: Response) => {

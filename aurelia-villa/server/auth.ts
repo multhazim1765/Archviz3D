@@ -45,6 +45,10 @@ export function createAuthInstance() {
       expiresIn: 60 * 60 * 24 * 7, // 7 days
       updateAge: 60 * 60 * 24, // refresh daily
     },
+    emailAndPassword: {
+      enabled: true,
+      requireEmailVerification: false,
+    },
     rateLimit: {
       enabled: true,
       window: 60,

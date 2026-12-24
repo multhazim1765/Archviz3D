@@ -7,6 +7,7 @@ import { MobileJoystick } from './components/MobileJoystick';
 import { HelpDialog } from './components/HelpDialog';
 import { ProjectGallery } from './pages/ProjectGallery';
 import { LoginPage } from './pages/LoginPage';
+import { ActivatePage } from './pages/ActivatePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AccessRequestPage } from './pages/AccessRequestPage';
 import { AdminDashboard } from './pages/AdminDashboard';
@@ -28,6 +29,7 @@ export const App: React.FC = () => {
   const isAurelia = activeProject?.slug === 'aurelia-villa';
   const isTicketCounter = activeProject?.slug === 'temple-ticket-counter';
   const isLogin = path === '/login';
+  const isActivate = path === '/activate';
   const isDashboard = path === '/dashboard';
   const isAdmin = path === '/admin';
   const isRequestAccess = path === '/request-access';
@@ -95,8 +97,9 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isAurelia, helpDialogOpen]);
 
-  // Public Login route
+  // Public Login & Activation routes
   if (isLogin) return <LoginPage />;
+  if (isActivate) return <ActivatePage />;
 
   // Public Landing Page
   if (path === '/') return <ProjectGallery user={user} />;

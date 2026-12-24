@@ -54,8 +54,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
       body: JSON.stringify({ decision, permissions: perms }),
     });
     if (res.ok) {
-      setMsg(`Request ${decision.toLowerCase()} successfully.`);
+      const data = await res.json();
+      setMsg(
+        decision === 'APPROVED'
+          ? data.activationEmailSent
+            ? 'Approved! Activation email with Set-Password link sent to the user.'
+            : 'Approved! (Activation email could not be sent — check Resend key.)'
+          : 'Request rejected.'
+      );
       await loadAll();
+    }
+  };
+
+  const resendActivation = async (id: string) => {
+    const res = await fetch(`/api/admin/access-requests/${id}/resend-activation`, {
+      method: 'POST',
+      credentials: 'include',
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setMsg(data.ok ? 'Activation email resent to user.' : 'Failed to resend activation email.');
     }
   };
 
@@ -180,7 +198,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
                         onClick={() => decideRequest(r.id, 'APPROVED', ['VIEW', 'EXPORT'])}
                         className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1"
                       >
-                        <Check className="w-3.5 h-3.5" /> Approve (View + Export)
+                        <Check className="w-3.5 h-3.5" /> Approve &amp; Send Activation
                       </button>
                       <button
                         type="button"
@@ -190,6 +208,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
                         <X className="w-3.5 h-3.5" /> Reject
                       </button>
                     </div>
+                  )}
+                  {r.status === 'APPROVED' && (
+                    <button
+                      type="button"
+                      onClick={() => resendActivation(r.id)}
+                      className="px-3 py-1.5 rounded-lg bg-[#1a2230] hover:bg-[#232e42] border border-slate-700 text-[#f2b84b] text-xs font-semibold shrink-0"
+                    >
+                      Resend Activation Email
+                    </button>
                   )}
                 </div>
               ))
