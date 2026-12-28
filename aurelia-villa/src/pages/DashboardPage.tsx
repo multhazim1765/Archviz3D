@@ -71,6 +71,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user }) => {
           </a>
 
           <div className="flex items-center gap-2.5">
+            <a
+              href="/cad-viewer"
+              className="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/50 text-sky-200 hover:bg-sky-500/25 text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <Box className="w-3.5 h-3.5" />
+              <span>2D CAD Viewer</span>
+            </a>
             {user.role === 'admin' && (
               <a
                 href="/admin"

@@ -22,6 +22,13 @@ const TicketCounterViewer = lazy(() =>
   }))
 );
 
+// Code-split Phase 2 Interactive 2D CAD Viewer & Region Isolation workbench
+const CadViewerPage = lazy(() =>
+  import('./cad/CadViewerPage').then((m) => ({
+    default: m.CadViewerPage,
+  }))
+);
+
 export const App: React.FC = () => {
   const helpDialogOpen = useViewerStore((s) => s.helpDialogOpen);
   const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
@@ -33,6 +40,7 @@ export const App: React.FC = () => {
   const isDashboard = path === '/dashboard';
   const isAdmin = path === '/admin';
   const isRequestAccess = path === '/request-access';
+  const isCadViewer = path === '/cad-viewer';
 
   const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState<AppUser | null>(null);
@@ -100,6 +108,21 @@ export const App: React.FC = () => {
   // Public Login & Activation routes
   if (isLogin) return <LoginPage />;
   if (isActivate) return <ActivatePage />;
+
+  // Phase 2 Interactive 2D CAD Viewer (localhost preview; Phase 6 gates per-user R2/TiDB workspaces)
+  if (isCadViewer) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen w-full bg-[#0d1117] text-slate-300 flex items-center justify-center text-sm">
+            Loading 2D CAD Viewer…
+          </div>
+        }
+      >
+        <CadViewerPage />
+      </Suspense>
+    );
+  }
 
   // Public Landing Page
   if (path === '/') return <ProjectGallery user={user} />;

@@ -23,6 +23,17 @@ from app.importers.pdf_importer import PDFImportError, import_pdf
 from app.importers.raster_importer import RasterImportError, import_raster
 from app.importers.svg_importer import SVGImportError, import_svg
 from app.license_check import scan_engine_root
+from app.phase3.ai_adapters import (
+    ExternalAIPermissionError,
+    enforce_privacy_consent,
+    get_ai_providers_status,
+)
+from app.phase3.job_runner import JOB_STORE
+from app.phase3.schemas_p3 import (
+    ConfirmJobRequest,
+    ReconciliationJobRequest,
+    ReconciliationJobState,
+)
 from app.schemas import CADDocument
 
 app = FastAPI(
@@ -197,3 +208,53 @@ async def import_cad_file(file: UploadFile = File(...)) -> CADDocument:
                 "template_fallback_used": False,
             },
         ) from exc
+
+
+# ===================== PHASE 3 — HYBRID AI & RECONCILIATION =====================
+
+
+@app.get("/ai/providers")
+def list_ai_providers() -> dict[str, Any]:
+    return get_ai_providers_status()
+
+
+@app.post("/ai/reconcile", response_model=ReconciliationJobState, status_code=202)
+def start_reconciliation_job(req: ReconciliationJobRequest) -> ReconciliationJobState:
+    try:
+        enforce_privacy_consent(req.consent)
+    except ExternalAIPermissionError as exc:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "error": "PRIVACY_OR_LICENSE_GATE_BLOCKED",
+                "message": str(exc),
+                "drawing_left_server": False,
+            },
+        ) from exc
+
+    entities = req.isolated_export.get("entities")
+    if not isinstance(entities, list) or len(entities) == 0:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": "EMPTY_ISOLATED_REGION",
+                "message": "Select and isolate at least one entity in the 2D CAD Viewer before running Phase 3.",
+            },
+        )
+    return JOB_STORE.create_and_start(req.isolated_export, req.consent)
+
+
+@app.get("/ai/jobs/{job_id}", response_model=ReconciliationJobState)
+def get_reconciliation_job(job_id: str) -> ReconciliationJobState:
+    job = JOB_STORE.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail={"error": "JOB_NOT_FOUND", "job_id": job_id})
+    return job
+
+
+@app.post("/ai/jobs/{job_id}/confirm", response_model=ReconciliationJobState)
+def confirm_reconciliation_job(job_id: str, req: ConfirmJobRequest) -> ReconciliationJobState:
+    job = JOB_STORE.confirm(job_id, req.confirmations)
+    if not job:
+        raise HTTPException(status_code=404, detail={"error": "JOB_NOT_FOUND", "job_id": job_id})
+    return job
