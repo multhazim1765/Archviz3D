@@ -29,6 +29,13 @@ const CadViewerPage = lazy(() =>
   }))
 );
 
+// Code-split Phase 4 Parametric 3D Engine & Quality Gate workbench
+const ParametricStudioPage = lazy(() =>
+  import('./phase4/ParametricStudioPage').then((m) => ({
+    default: m.ParametricStudioPage,
+  }))
+);
+
 export const App: React.FC = () => {
   const helpDialogOpen = useViewerStore((s) => s.helpDialogOpen);
   const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
@@ -41,6 +48,7 @@ export const App: React.FC = () => {
   const isAdmin = path === '/admin';
   const isRequestAccess = path === '/request-access';
   const isCadViewer = path === '/cad-viewer';
+  const isParametric3D = path === '/parametric-3d';
 
   const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState<AppUser | null>(null);
@@ -120,6 +128,21 @@ export const App: React.FC = () => {
         }
       >
         <CadViewerPage />
+      </Suspense>
+    );
+  }
+
+  // Phase 4 Parametric 3D Engine & Quality Gate Preview
+  if (isParametric3D) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen w-full bg-[#0d1117] text-slate-300 flex items-center justify-center text-sm">
+            Loading Parametric 3D Engine…
+          </div>
+        }
+      >
+        <ParametricStudioPage />
       </Suspense>
     );
   }

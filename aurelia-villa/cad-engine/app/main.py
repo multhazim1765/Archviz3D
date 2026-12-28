@@ -6,6 +6,7 @@ from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from app.adapters.dwg_converter import DWGConversionError, converter_status
 from app.adapters.storage import get_storage_adapter
@@ -33,6 +34,19 @@ from app.phase3.schemas_p3 import (
     ConfirmJobRequest,
     ReconciliationJobRequest,
     ReconciliationJobState,
+)
+from app.phase4.builder import (
+    build_irregular_curved_pavilion,
+    build_ticket_counter_parametric,
+)
+from app.phase4.cadquery_adapter import cadquery_status
+from app.phase4.geometry_verifier import (
+    enforce_architectural_constraints,
+    verify_geometry,
+)
+from app.phase4.schemas_p4 import (
+    GeometryVerificationReport,
+    ParametricBuildingModel,
 )
 from app.schemas import CADDocument
 
@@ -258,3 +272,46 @@ def confirm_reconciliation_job(job_id: str, req: ConfirmJobRequest) -> Reconcili
     if not job:
         raise HTTPException(status_code=404, detail={"error": "JOB_NOT_FOUND", "job_id": job_id})
     return job
+
+
+# ===================== PHASE 4 — PARAMETRIC MODEL & QUALITY GATE =====================
+
+
+class Phase4BuildRequest(BaseModel):
+    preset: str | None = None
+    model: ParametricBuildingModel | None = None
+    tolerance_m: float = 0.01
+
+
+@app.get("/phase4/cadquery-status")
+def get_cadquery_status() -> dict[str, Any]:
+    return cadquery_status()
+
+
+@app.post("/phase4/build")
+def phase4_build(req: Phase4BuildRequest) -> dict[str, Any]:
+    if req.model is not None:
+        built = enforce_architectural_constraints(req.model)
+    elif req.preset == "ticket-flat-soffit-both":
+        built = build_ticket_counter_parametric(roof_mode="flat_soffit_gable", wall_projection_right_m=0.60)
+    elif req.preset == "ticket-flat-soffit-left-only":
+        built = build_ticket_counter_parametric(roof_mode="flat_soffit_gable", wall_projection_right_m=0.0)
+    elif req.preset == "ticket-sloped-gable":
+        built = build_ticket_counter_parametric(roof_mode="sloped_gable", wall_projection_right_m=0.60)
+    elif req.preset == "irregular-curved-pavilion":
+        built = build_irregular_curved_pavilion()
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": "INVALID_BUILD_REQUEST",
+                "message": "Provide a valid `model` JSON or one of presets: ticket-flat-soffit-both, ticket-flat-soffit-left-only, ticket-sloped-gable, irregular-curved-pavilion.",
+            },
+        )
+    report = verify_geometry(built, tolerance_m=req.tolerance_m)
+    return {"model": built.model_dump(), "report": report.model_dump()}
+
+
+@app.post("/phase4/verify", response_model=GeometryVerificationReport)
+def phase4_verify(model: ParametricBuildingModel) -> GeometryVerificationReport:
+    return verify_geometry(model, tolerance_m=0.01)

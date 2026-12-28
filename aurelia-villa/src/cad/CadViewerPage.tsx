@@ -696,6 +696,12 @@ export const CadViewerPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <a
+            href="/parametric-3d"
+            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-[11px] font-bold text-emerald-200"
+          >
+            Phase 4 · 3D Engine
+          </a>
           <button
             type="button"
             data-testid="sample-ticket-dxf"
