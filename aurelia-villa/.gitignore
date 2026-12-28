@@ -8,3 +8,9 @@ node_modules
 dist
 test-results
 docs/exports-sample
+cad-engine/.venv
+cad-engine/__pycache__
+cad-engine/.pytest_cache
+cad-engine/private-uploads
+**/__pycache__
+*.pyc

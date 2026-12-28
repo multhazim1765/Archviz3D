@@ -1,0 +1,21 @@
+# VMAKITEC ArchViz CAD Intelligence Engine — Phase 1 Dependencies
+# Commercial-safe ONLY. Verified by cad-engine/app/license_check.py.
+# BANNED: text2cad (CC BY-NC-SA 4.0), pymupdf/fitz (AGPL-3.0),
+#         cubicasa5k (CC BY-NC 4.0), floorplantoblender3d (GPL-3.0)
+
+fastapi>=0.115.0,<1.0.0        # MIT
+uvicorn>=0.32.0,<1.0.0         # BSD-3-Clause
+pydantic>=2.9.0,<3.0.0         # MIT
+python-multipart>=0.0.12       # Apache-2.0
+ezdxf>=1.3.0                   # MIT
+shapely>=2.0.6                 # BSD-3-Clause (GEOS LGPL-2.1 dynamic wheel)
+pdfplumber>=0.11.4             # MIT (pdfminer.six MIT)
+pypdfium2>=4.30.0              # Apache-2.0 / BSD-3-Clause
+pillow>=10.4.0                 # MIT-CMU
+
+# Optional BIM importer (LGPL-3.0-or-later core only; NO GPL Bonsai/Blender add-on):
+# ifcopenshell>=0.8.0
+
+# Test dependencies
+pytest>=8.3.0                  # MIT
+httpx>=0.27.0                  # BSD-3-Clause

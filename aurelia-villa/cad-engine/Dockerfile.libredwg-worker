@@ -1,0 +1,17 @@
+# Isolated LibreDWG (GPL-3.0) CLI Worker Container
+# Keeps LibreDWG strictly as a separate standalone process/container (aggregate),
+# never linked statically or dynamically into the proprietary ArchViz API code.
+# Build when Docker Desktop is running:
+#   docker build -f cad-engine/Dockerfile.libredwg-worker -t vmakitec/libredwg-worker .
+# Usage (convert input.dwg -> output.dxf on mounted volume):
+#   docker run --rm -v "${PWD}:/work" vmakitec/libredwg-worker -o /work/out.dxf /work/in.dwg
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libredwg-tools \
+    ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+ENTRYPOINT ["dwg2dxf"]

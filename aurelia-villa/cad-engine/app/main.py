@@ -1,0 +1,199 @@
+from __future__ import annotations
+
+import uuid
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.adapters.dwg_converter import DWGConversionError, converter_status
+from app.adapters.storage import get_storage_adapter
+from app.config import (
+    ALLOWED_ORIGINS,
+    ENGINE_ROOT,
+    MAX_UPLOAD_BYTES,
+    SAMPLE_DRAWINGS,
+    SUPPORTED_EXTENSIONS,
+)
+from app.importers.dwg_importer import import_dwg
+from app.importers.dxf_importer import CADParseError, import_dxf
+from app.importers.ifc_importer import IFCImportError, import_ifc, is_ifcopenshell_available
+from app.importers.pdf_importer import PDFImportError, import_pdf
+from app.importers.raster_importer import RasterImportError, import_raster
+from app.importers.svg_importer import SVGImportError, import_svg
+from app.license_check import scan_engine_root
+from app.schemas import CADDocument
+
+app = FastAPI(
+    title="VMAKITEC ArchViz CAD Intelligence Engine",
+    version="1.0.0-phase1",
+    description="Real unit-preserving CAD/BIM/vector/raster ingestion service (zero template fallback).",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def _dispatch_import(path: Path, ext: str, doc_id: str, filename: str) -> CADDocument:
+    if ext == ".dxf":
+        return import_dxf(path, document_id=doc_id, original_filename=filename)
+    if ext == ".dwg":
+        return import_dwg(path, document_id=doc_id, original_filename=filename)
+    if ext == ".ifc":
+        return import_ifc(path, document_id=doc_id, original_filename=filename)
+    if ext == ".pdf":
+        return import_pdf(path, document_id=doc_id, original_filename=filename)
+    if ext == ".svg":
+        return import_svg(path, document_id=doc_id, original_filename=filename)
+    if ext in {".png", ".jpg", ".jpeg"}:
+        return import_raster(path, document_id=doc_id, original_filename=filename)
+    raise HTTPException(
+        status_code=400,
+        detail={
+            "error": "UNSUPPORTED_FORMAT",
+            "message": f"Unsupported file extension '{ext}'. Supported: {', '.join(sorted(SUPPORTED_EXTENSIONS))}.",
+            "template_fallback_used": False,
+        },
+    )
+
+
+@app.get("/health")
+def health() -> dict[str, Any]:
+    return {
+        "ok": True,
+        "phase": "PHASE_1_CAD_IMPORT_ENGINE",
+        "service": "VMAKITEC ArchViz CAD Intelligence Engine",
+        "supported_formats": sorted(SUPPORTED_EXTENSIONS),
+        "converters": converter_status(),
+        "ifcopenshell_available": is_ifcopenshell_available(),
+        "pdf_backend": "pdfplumber+pypdfium2 (commercial-safe; pymupdf/fitz excluded)",
+        "storage_backend": get_storage_adapter().backend,
+        "template_fallback_enabled": False,
+    }
+
+
+@app.get("/cad/converters")
+def get_converters() -> dict[str, Any]:
+    return converter_status()
+
+
+@app.get("/license/status")
+def license_status() -> dict[str, Any]:
+    return scan_engine_root(ENGINE_ROOT)
+
+
+@app.get("/cad/sample/{sample_name}", response_model=CADDocument)
+def load_sample_drawing(sample_name: str) -> CADDocument:
+    path = SAMPLE_DRAWINGS.get(sample_name)
+    if not path or not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "error": "SAMPLE_NOT_FOUND",
+                "available": sorted(SAMPLE_DRAWINGS.keys()),
+                "template_fallback_used": False,
+            },
+        )
+    ext = path.suffix.lower()
+    doc_id = f"sample-{sample_name}"
+    try:
+        return _dispatch_import(path, ext, doc_id, path.name)
+    except DWGConversionError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": exc.code,
+                "message": exc.message,
+                "dwg_header": exc.dwg_header,
+                "suggestion": "Export as ASCII .DXF (R2018 or R2010) or enable the isolated LibreDWG Docker worker.",
+                "template_fallback_used": False,
+            },
+        ) from exc
+    except (CADParseError, IFCImportError, PDFImportError, SVGImportError, RasterImportError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "CAD_PARSE_FAILED",
+                "message": str(exc),
+                "template_fallback_used": False,
+            },
+        ) from exc
+
+
+@app.post("/cad/import", response_model=CADDocument)
+async def import_cad_file(file: UploadFile = File(...)) -> CADDocument:
+    raw_name = Path(file.filename or "drawing.bin").name
+    ext = Path(raw_name).suffix.lower()
+    if ext not in SUPPORTED_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": "UNSUPPORTED_FORMAT",
+                "message": f"Unsupported file format '{ext}'. Allowed: {', '.join(sorted(SUPPORTED_EXTENSIONS))}.",
+                "template_fallback_used": False,
+            },
+        )
+
+    data = await file.read()
+    if len(data) == 0:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": "EMPTY_FILE",
+                "message": f"Uploaded file '{raw_name}' is empty (0 bytes).",
+                "template_fallback_used": False,
+            },
+        )
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail={
+                "error": "FILE_TOO_LARGE",
+                "message": f"File exceeds {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit.",
+                "template_fallback_used": False,
+            },
+        )
+
+    doc_id = str(uuid.uuid4())
+    storage = get_storage_adapter()
+    stored = storage.put_bytes(f"uploads/{doc_id}{ext}", data)
+    local_path = stored.path if stored.path is not None else storage.resolve_local_path(stored.key)
+
+    try:
+        return _dispatch_import(local_path, ext, doc_id, raw_name)
+    except DWGConversionError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": exc.code,
+                "message": exc.message,
+                "dwg_header": exc.dwg_header,
+                "suggestion": "Export this DWG to ASCII .DXF (R2018 or R2010) and re-upload, or configure DWG_CONVERTER=libredwg.",
+                "template_fallback_used": False,
+            },
+        ) from exc
+    except IFCImportError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "IFC_IMPORTER_UNAVAILABLE_OR_INVALID",
+                "message": str(exc),
+                "template_fallback_used": False,
+            },
+        ) from exc
+    except (CADParseError, PDFImportError, SVGImportError, RasterImportError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "CAD_PARSE_FAILED",
+                "message": str(exc),
+                "suggestion": "Verify the uploaded file is not corrupted, or export it as ASCII .DXF.",
+                "template_fallback_used": False,
+            },
+        ) from exc
