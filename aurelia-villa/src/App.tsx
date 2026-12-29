@@ -36,6 +36,13 @@ const ParametricStudioPage = lazy(() =>
   }))
 );
 
+// Code-split Phase 5 Interactive 3D Walkthrough & Architectural Editor
+const ParametricEditorPage = lazy(() =>
+  import('./phase5/ParametricEditorPage').then((m) => ({
+    default: m.ParametricEditorPage,
+  }))
+);
+
 export const App: React.FC = () => {
   const helpDialogOpen = useViewerStore((s) => s.helpDialogOpen);
   const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
@@ -49,6 +56,7 @@ export const App: React.FC = () => {
   const isRequestAccess = path === '/request-access';
   const isCadViewer = path === '/cad-viewer';
   const isParametric3D = path === '/parametric-3d';
+  const isParametricEditor = path === '/parametric-editor';
 
   const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState<AppUser | null>(null);
@@ -143,6 +151,21 @@ export const App: React.FC = () => {
         }
       >
         <ParametricStudioPage />
+      </Suspense>
+    );
+  }
+
+  // Phase 5 Interactive 3D Walkthrough & Architectural Editor
+  if (isParametricEditor) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen w-full bg-[#0d1117] text-slate-300 flex items-center justify-center text-sm">
+            Loading Architectural Editor…
+          </div>
+        }
+      >
+        <ParametricEditorPage />
       </Suspense>
     );
   }

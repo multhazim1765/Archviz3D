@@ -77,6 +77,12 @@ export const ParametricStudioPage: React.FC = () => {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <a
+            href="/parametric-editor"
+            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-[11px] font-bold text-emerald-200"
+          >
+            Phase 5 · Walkthrough &amp; Editor
+          </a>
           <button
             type="button"
             onClick={() => setHideRoof((v) => !v)}

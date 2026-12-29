@@ -48,6 +48,13 @@ from app.phase4.schemas_p4 import (
     GeometryVerificationReport,
     ParametricBuildingModel,
 )
+from app.phase5.ai_chat_editor import (
+    AIApplyResponse,
+    AIProposeResponse,
+    DiffOperation,
+    apply_parametric_diff,
+    propose_parametric_diff,
+)
 from app.schemas import CADDocument
 
 app = FastAPI(
@@ -315,3 +322,26 @@ def phase4_build(req: Phase4BuildRequest) -> dict[str, Any]:
 @app.post("/phase4/verify", response_model=GeometryVerificationReport)
 def phase4_verify(model: ParametricBuildingModel) -> GeometryVerificationReport:
     return verify_geometry(model, tolerance_m=0.01)
+
+
+# ===================== PHASE 5 — AI ARCHITECTURAL CHAT DIFF EDITOR =====================
+
+
+class Phase5ProposeRequest(BaseModel):
+    model: ParametricBuildingModel
+    instruction: str
+
+
+class Phase5ApplyRequest(BaseModel):
+    model: ParametricBuildingModel
+    operations: list[DiffOperation]
+
+
+@app.post("/phase5/ai/propose", response_model=AIProposeResponse)
+def phase5_ai_propose(req: Phase5ProposeRequest) -> AIProposeResponse:
+    return propose_parametric_diff(req.model, req.instruction)
+
+
+@app.post("/phase5/ai/apply", response_model=AIApplyResponse)
+def phase5_ai_apply(req: Phase5ApplyRequest) -> AIApplyResponse:
+    return apply_parametric_diff(req.model, req.operations)

@@ -119,9 +119,32 @@ function buildRailingGeos(rail: ParametricRailing) {
 interface Props {
   model: ParametricBuildingModel;
   hideRoof?: boolean;
+  layerVisibility?: { walls?: boolean; pillars?: boolean; roof?: boolean; stairs?: boolean; railings?: boolean };
+  materialColors?: { walls?: string; roof?: string; pillars?: string; railings?: string };
+  clippingPlanes?: THREE.Plane[];
+  selectedId?: string | null;
+  onSelectObject?: (id: string) => void;
 }
 
-export const ParametricModel3D: React.FC<Props> = ({ model, hideRoof = false }) => {
+export const ParametricModel3D: React.FC<Props> = ({
+  model,
+  hideRoof = false,
+  layerVisibility,
+  materialColors,
+  clippingPlanes,
+  selectedId,
+  onSelectObject,
+}) => {
+  const showWalls = layerVisibility?.walls ?? true;
+  const showPillars = layerVisibility?.pillars ?? true;
+  const showRoof = !hideRoof && (layerVisibility?.roof ?? true);
+  const showStairs = layerVisibility?.stairs ?? true;
+  const showRailings = layerVisibility?.railings ?? true;
+  const wallCol = materialColors?.walls ?? '#e4ddd0';
+  const roofCol = materialColors?.roof ?? '#7d858f';
+  const pillarCol = materialColors?.pillars ?? '#9aa1a9';
+  const railCol = materialColors?.railings ?? '#64748b';
+  const clips = clippingPlanes && clippingPlanes.length > 0 ? clippingPlanes : undefined;
   const plinthGeo = useMemo(() => {
     const s = new THREE.Shape();
     model.footprint_polygon.forEach(([x, z], i) => {
@@ -211,13 +234,22 @@ export const ParametricModel3D: React.FC<Props> = ({ model, hideRoof = false }) 
       )}
 
       {/* Walls (straight + curved) with real cutouts */}
-      {model.walls.map((w) => {
+      {showWalls && model.walls.map((w) => {
+        const isSel = selectedId === w.id;
         if (w.wall_type === 'arc') {
           const cGeo = buildCurvedWallGeo(w);
           if (!cGeo) return null;
           return (
-            <mesh key={w.id} name={w.id} geometry={cGeo} position={[0, w.base_y_m, 0]} castShadow receiveShadow>
-              <meshStandardMaterial color="#ddd6c9" roughness={0.82} />
+            <mesh
+              key={w.id}
+              name={w.id}
+              geometry={cGeo}
+              position={[0, w.base_y_m, 0]}
+              castShadow
+              receiveShadow
+              onClick={(e) => { e.stopPropagation(); onSelectObject?.(w.id); }}
+            >
+              <meshStandardMaterial color={isSel ? '#38bdf8' : wallCol} roughness={0.82} clippingPlanes={clips} />
             </mesh>
           );
         }
@@ -231,15 +263,17 @@ export const ParametricModel3D: React.FC<Props> = ({ model, hideRoof = false }) 
             rotation={[0, -angle, 0]}
             castShadow
             receiveShadow
+            onClick={(e) => { e.stopPropagation(); onSelectObject?.(w.id); }}
           >
-            <meshStandardMaterial color="#e4ddd0" roughness={0.82} />
+            <meshStandardMaterial color={isSel ? '#38bdf8' : wallCol} roughness={0.82} clippingPlanes={clips} />
           </mesh>
         );
       })}
 
       {/* Supporting pillars (flush GL -> H) */}
-      {model.pillars.map((p) => {
+      {showPillars && model.pillars.map((p) => {
         const h = p.top_y_m - p.base_y_m;
+        const isSel = selectedId === p.id;
         return (
           <mesh
             key={p.id}
@@ -247,35 +281,39 @@ export const ParametricModel3D: React.FC<Props> = ({ model, hideRoof = false }) 
             position={[p.center[0], p.base_y_m + h / 2, p.center[1]]}
             castShadow
             receiveShadow
+            onClick={(e) => { e.stopPropagation(); onSelectObject?.(p.id); }}
           >
             <boxGeometry args={[p.width_m, h, p.depth_m]} />
-            <meshStandardMaterial color="#9aa1a9" roughness={0.72} />
+            <meshStandardMaterial color={isSel ? '#38bdf8' : pillarCol} roughness={0.72} clippingPlanes={clips} />
           </mesh>
         );
       })}
 
       {/* Roof & horizontal concrete soffit */}
-      {!hideRoof && roofGeos && (
-        <group name="RoofAssembly">
+      {showRoof && roofGeos && (
+        <group
+          name="RoofAssembly"
+          onClick={(e) => { e.stopPropagation(); if (model.roof) onSelectObject?.(model.roof.id); }}
+        >
           {roofGeos.mode === 'flat_slab' ? (
             <mesh geometry={roofGeos.slabGeo} position={roofGeos.slabPos} castShadow receiveShadow>
-              <meshStandardMaterial color="#858d97" roughness={0.7} />
+              <meshStandardMaterial color={selectedId === model.roof?.id ? '#38bdf8' : roofCol} roughness={0.7} clippingPlanes={clips} />
             </mesh>
           ) : (
             <>
               {roofGeos.soffitGeo && (
                 <mesh geometry={roofGeos.soffitGeo} position={roofGeos.soffitPos} castShadow receiveShadow>
-                  <meshStandardMaterial color="#a6acb4" roughness={0.72} />
+                  <meshStandardMaterial color={selectedId === model.roof?.id ? '#38bdf8' : '#a6acb4'} roughness={0.72} clippingPlanes={clips} />
                 </mesh>
               )}
               <mesh geometry={roofGeos.shellGeo} castShadow receiveShadow>
-                <meshStandardMaterial color="#7d858f" roughness={0.68} />
+                <meshStandardMaterial color={selectedId === model.roof?.id ? '#38bdf8' : roofCol} roughness={0.68} clippingPlanes={clips} />
               </mesh>
               <mesh geometry={roofGeos.gableGeo} position={[0, 0, roofGeos.frontGableZ]} castShadow receiveShadow>
-                <meshStandardMaterial color="#c9c2b5" roughness={0.82} />
+                <meshStandardMaterial color={wallCol} roughness={0.82} clippingPlanes={clips} />
               </mesh>
               <mesh geometry={roofGeos.gableGeo} position={[0, 0, roofGeos.rearGableZ]} castShadow receiveShadow>
-                <meshStandardMaterial color="#c9c2b5" roughness={0.82} />
+                <meshStandardMaterial color={wallCol} roughness={0.82} clippingPlanes={clips} />
               </mesh>
             </>
           )}
@@ -283,15 +321,19 @@ export const ParametricModel3D: React.FC<Props> = ({ model, hideRoof = false }) 
       )}
 
       {/* Solid stair flights */}
-      {model.stairs.map((st) => (
-        <group key={st.id} name={st.id}>
+      {showStairs && model.stairs.map((st) => (
+        <group
+          key={st.id}
+          name={st.id}
+          onClick={(e) => { e.stopPropagation(); onSelectObject?.(st.id); }}
+        >
           {Array.from({ length: st.steps_count }).map((_, i) => {
             const stepH = (st.steps_count - i) * st.riser_m;
             const zPos = st.anchor[1] + st.direction_z * (st.tread_m * (i + 0.5));
             return (
               <mesh key={i} position={[st.anchor[0], st.base_y_m + stepH / 2, zPos]} castShadow receiveShadow>
                 <boxGeometry args={[st.width_m, stepH, st.tread_m]} />
-                <meshStandardMaterial color="#737982" roughness={0.8} />
+                <meshStandardMaterial color={selectedId === st.id ? '#38bdf8' : '#737982'} roughness={0.8} clippingPlanes={clips} />
               </mesh>
             );
           })}
@@ -299,25 +341,31 @@ export const ParametricModel3D: React.FC<Props> = ({ model, hideRoof = false }) 
       ))}
 
       {/* Curved metal railings / queue barriers */}
-      {model.railings.map((rl) => {
+      {showRailings && model.railings.map((rl) => {
         const { topGeo, midGeo, posts } = buildRailingGeos(rl);
+        const col = selectedId === rl.id ? '#38bdf8' : railCol;
         return (
-          <group key={rl.id} name={rl.id} position={[0, rl.base_y_m, 0]}>
+          <group
+            key={rl.id}
+            name={rl.id}
+            position={[0, rl.base_y_m, 0]}
+            onClick={(e) => { e.stopPropagation(); onSelectObject?.(rl.id); }}
+          >
             <mesh geometry={topGeo} castShadow>
-              <meshStandardMaterial color="#64748b" metalness={0.78} roughness={0.28} />
+              <meshStandardMaterial color={col} metalness={0.78} roughness={0.28} clippingPlanes={clips} />
             </mesh>
             <mesh geometry={midGeo} castShadow>
-              <meshStandardMaterial color="#64748b" metalness={0.78} roughness={0.28} />
+              <meshStandardMaterial color={col} metalness={0.78} roughness={0.28} clippingPlanes={clips} />
             </mesh>
             {posts.map(([px, pz], idx) => (
               <group key={idx} position={[px, 0, pz]}>
                 <mesh position={[0, rl.height_m / 2, 0]} castShadow>
                   <cylinderGeometry args={[rl.tube_radius_m * 0.85, rl.tube_radius_m * 0.85, rl.height_m, 10]} />
-                  <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.3} />
+                  <meshStandardMaterial color={col} metalness={0.8} roughness={0.3} clippingPlanes={clips} />
                 </mesh>
                 <mesh position={[0, 0.01, 0]}>
                   <boxGeometry args={[0.09, 0.02, 0.09]} />
-                  <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.4} />
+                  <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.4} clippingPlanes={clips} />
                 </mesh>
               </group>
             ))}
