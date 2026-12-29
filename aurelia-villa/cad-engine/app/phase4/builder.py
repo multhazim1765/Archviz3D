@@ -41,8 +41,10 @@ def build_ticket_counter_parametric(
     is_soffit = roof_mode == "flat_soffit_gable"
     h_world = 2.34 if is_soffit else 1.30
     ridge_rise = 1.41 if is_soffit else 2.00
-    wall_h = h_world - plinth if is_soffit else 2.00
+    # In sloped_gable mode, gable wall peaks cleanly under the 3.00 m FFL ridge while clearing 1.80 m openings
+    wall_h = (h_world - plinth) if is_soffit else 1.85
 
+    side_wall_h = (h_world - plinth) if is_soffit else 1.65  # clears sloping roof underside at X=±1.15 m (2.056 m GL)
     walls = [
         ParametricWall(
             id="wall-front",
@@ -67,8 +69,8 @@ def build_ticket_counter_parametric(
                 WallOpening(id="door-staff", kind="arch_door", offset_m=0.825, width_m=0.85, sill_m=0.0, height_m=1.80, arch_radius_m=0.425),
             ],
         ),
-        ParametricWall(id="wall-left", start=(-hw + wt / 2, -hd), end=(-hw + wt / 2, hd), thickness_m=wt, base_y_m=plinth, height_m=wall_h),
-        ParametricWall(id="wall-right", start=(hw - wt / 2, -hd), end=(hw - wt / 2, hd), thickness_m=wt, base_y_m=plinth, height_m=wall_h),
+        ParametricWall(id="wall-left", start=(-hw + wt / 2, -hd), end=(-hw + wt / 2, hd), thickness_m=wt, base_y_m=plinth, height_m=side_wall_h),
+        ParametricWall(id="wall-right", start=(hw - wt / 2, -hd), end=(hw - wt / 2, hd), thickness_m=wt, base_y_m=plinth, height_m=side_wall_h),
     ]
 
     px_left = -hw - left_proj + 0.10

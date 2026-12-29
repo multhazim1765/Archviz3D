@@ -8,6 +8,7 @@ import { Resend } from 'resend';
 import { getDbPool, isAuthConfigured, isDbConfigured, isEnvSet, isResendConfigured } from './db.js';
 import { checkOtpCooldown, getAuth } from './auth.js';
 import { buildActivationEmailHtml, buildAdminRequestNotifyHtml } from './emailTemplates.js';
+import { evaluateWorkspaceAccess } from './studioWorkspace.js';
 
 const resendClient = isResendConfigured() ? new Resend(process.env.RESEND_API_KEY) : null;
 
@@ -704,6 +705,81 @@ app.get('/api/admin/audit-logs', async (req: Request, res: Response) => {
   const pool = getDbPool();
   const [rows] = await pool.query('SELECT * FROM `audit_logs` ORDER BY createdAt DESC LIMIT 150');
   res.json({ logs: rows });
+});
+
+// ======================== PHASE 6 — PRIVATE STUDIO WORKSPACES (RBAC) ========================
+app.get('/api/studio/workspaces', async (req: Request, res: Response) => {
+  const user = await getSessionUser(req);
+  if (!user) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const pool = getDbPool();
+  const [rows] =
+    user.role === 'admin'
+      ? await pool.query('SELECT id, owner_user_id, name, project_id, is_private, createdAt, updatedAt FROM `studio_workspaces` ORDER BY updatedAt DESC')
+      : await pool.query(
+          'SELECT id, owner_user_id, name, project_id, is_private, createdAt, updatedAt FROM `studio_workspaces` WHERE owner_user_id = ? ORDER BY updatedAt DESC',
+          [user.id]
+        );
+  res.json({ workspaces: rows });
+});
+
+app.get('/api/studio/workspaces/:id', async (req: Request, res: Response) => {
+  const user = await getSessionUser(req);
+  if (!user) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const pool = getDbPool();
+  const [rows] = await pool.query('SELECT * FROM `studio_workspaces` WHERE id = ? LIMIT 1', [req.params.id]);
+  const list = rows as { id: string; owner_user_id: string; is_private: number; model_json: string; name: string }[];
+  if (list.length === 0) {
+    res.status(404).json({ error: 'Workspace not found.' });
+    return;
+  }
+  const ws = list[0];
+  const decision = evaluateWorkspaceAccess(user, { id: ws.id, owner_user_id: ws.owner_user_id, is_private: Boolean(ws.is_private) });
+  if (!decision.allowed) {
+    await logAudit(user, 'WORKSPACE_ACCESS_DENIED', 'studio_workspace', ws.id, { reason: decision.reason }, req);
+    res.status(decision.status).json({ error: 'Forbidden: you do not have access to this private workspace.' });
+    return;
+  }
+  res.json({ workspace: { ...ws, model: JSON.parse(ws.model_json) } });
+});
+
+app.post('/api/studio/workspaces/:id/exports', async (req: Request, res: Response) => {
+  const user = await getSessionUser(req);
+  if (!user) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const pool = getDbPool();
+  const [rows] = await pool.query('SELECT id, owner_user_id, is_private FROM `studio_workspaces` WHERE id = ? LIMIT 1', [req.params.id]);
+  const list = rows as { id: string; owner_user_id: string; is_private: number }[];
+  if (list.length === 0) {
+    res.status(404).json({ error: 'Workspace not found.' });
+    return;
+  }
+  const decision = evaluateWorkspaceAccess(user, {
+    id: list[0].id,
+    owner_user_id: list[0].owner_user_id,
+    is_private: Boolean(list[0].is_private),
+  });
+  if (!decision.allowed) {
+    res.status(decision.status).json({ error: 'Forbidden: cannot record export for another user workspace.' });
+    return;
+  }
+  const id = crypto.randomUUID();
+  const format = String(req.body?.format || 'unknown').slice(0, 32);
+  const category = String(req.body?.category || 'mesh').slice(0, 32);
+  const sizeBytes = Number(req.body?.sizeBytes || 0);
+  const sha256 = req.body?.sha256 ? String(req.body.sha256).slice(0, 64) : null;
+  await pool.query(
+    `INSERT INTO \`studio_export_history\` (id, workspace_id, user_id, format, category, size_bytes, sha256) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [id, req.params.id, user.id, format, category, sizeBytes, sha256]
+  );
+  res.status(201).json({ id, format, category, sizeBytes, sha256 });
 });
 
 // Export Express app for Vercel Serverless Function (`api/index.ts`)

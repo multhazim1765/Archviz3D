@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   Camera,
   Check,
+  Download,
   History,
   Redo2,
   Save,
@@ -15,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { ParametricModel3D } from '../phase4/ParametricModel3D';
+import { ExportPreviewModal } from '../phase6/ExportPreviewModal';
 import {
   CollisionAABB,
   compute2DPlanSegments,
@@ -151,13 +153,15 @@ export const ParametricEditorPage: React.FC = () => {
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [versionLabel, setVersionLabel] = useState('');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
+  const exportGroupRef = useRef<THREE.Group | null>(null);
 
   useEffect(() => {
     fetch(`${CAD_API}/phase4/build`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ preset: 'ticket-flat-soffit-both', tolerance_m: 0.01 }),
+      body: JSON.stringify({ preset: 'ticket-sloped-gable', tolerance_m: 0.01 }),
     })
       .then((r) => r.json())
       .then((d) => {
@@ -277,9 +281,18 @@ export const ParametricEditorPage: React.FC = () => {
             type="button"
             data-testid="screenshot-btn"
             onClick={captureScreenshot}
-            className="px-3 py-1.5 rounded-lg bg-[#f2b84b] text-[#0d1117] text-[11px] font-bold inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-lg bg-[#161b22] border border-slate-700 text-slate-100 text-[11px] font-semibold inline-flex items-center gap-1.5"
           >
             <Camera className="w-3.5 h-3.5" /> Screenshot
+          </button>
+          <button
+            type="button"
+            data-testid="open-export-btn"
+            disabled={!model}
+            onClick={() => setExportOpen(true)}
+            className="px-3 py-1.5 rounded-lg bg-[#f2b84b] text-[#0d1117] text-[11px] font-bold inline-flex items-center gap-1.5 disabled:opacity-40"
+          >
+            <Download className="w-3.5 h-3.5" /> Export (Phase 6)
           </button>
         </div>
       </header>
@@ -377,14 +390,16 @@ export const ParametricEditorPage: React.FC = () => {
             <CameraRigController preset={preset} collisionBoxes={collisionBoxes} />
             {preset !== 'walk' && <OrbitControls makeDefault enableDamping target={[0, 1.3, 0]} />}
             {model && (
-              <ParametricModel3D
-                model={model}
-                layerVisibility={layers}
-                materialColors={materialColors}
-                clippingPlanes={clipPlanes}
-                selectedId={selectedId}
-                onSelectObject={selectObject}
-              />
+              <group ref={exportGroupRef}>
+                <ParametricModel3D
+                  model={model}
+                  layerVisibility={layers}
+                  materialColors={materialColors}
+                  clippingPlanes={clipPlanes}
+                  selectedId={selectedId}
+                  onSelectObject={selectObject}
+                />
+              </group>
             )}
             {layers.measurements &&
               overlays.map((o) => (
@@ -393,6 +408,7 @@ export const ParametricEditorPage: React.FC = () => {
                   <Html
                     position={[(o.start[0] + o.end[0]) / 2, (o.start[1] + o.end[1]) / 2 + 0.12, (o.start[2] + o.end[2]) / 2]}
                     center
+                    zIndexRange={[10, 0]}
                   >
                     <div className="px-1.5 py-0.5 rounded bg-[#0d1117]/90 border border-[#f2b84b]/60 text-[10px] font-mono text-[#f2b84b] whitespace-nowrap">
                       {o.label}
@@ -552,6 +568,12 @@ export const ParametricEditorPage: React.FC = () => {
           </div>
         </aside>
       </div>
+      <ExportPreviewModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        model={model}
+        getExportGroup={() => exportGroupRef.current}
+      />
     </div>
   );
 };

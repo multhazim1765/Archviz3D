@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { ParametricBuildingModel, ParametricRailing, ParametricWall } from './parametricTypes';
+import { ParametricBuildingModel, ParametricRailing, ParametricWall, WallOpening } from './parametricTypes';
 
 function buildStraightWallGeo(wall: ParametricWall): { geo: THREE.ExtrudeGeometry; angle: number; length: number } {
   const dx = wall.end[0] - wall.start[0];
@@ -30,7 +30,8 @@ function buildStraightWallGeo(wall: ParametricWall): { geo: THREE.ExtrudeGeometr
       hole.lineTo(x1, y0);
       hole.lineTo(x1, spring);
       hole.absarc(cx, spring, r, 0, Math.PI, false);
-      hole.lineTo(x0, y0);
+      hole.lineTo(x0, spring);
+      hole.closePath();
     } else {
       hole.moveTo(x0, y0);
       hole.lineTo(x1, y0);
@@ -49,6 +50,39 @@ function buildStraightWallGeo(wall: ParametricWall): { geo: THREE.ExtrudeGeometr
   // Center thickness symmetrically on wall centerline Z = 0
   geo.translate(0, 0, -wall.thickness_m / 2);
   return { geo, angle, length };
+}
+
+function buildArchFrameGeo(op: WallOpening, thickness: number): THREE.ExtrudeGeometry {
+  const x0 = op.offset_m;
+  const x1 = op.offset_m + op.width_m;
+  const y0 = op.sill_m;
+  const y1 = op.sill_m + op.height_m;
+  const r = Math.min(op.arch_radius_m || op.width_m / 2, op.width_m / 2, op.height_m);
+  const spring = y1 - r;
+  const cx = (x0 + x1) / 2;
+  const fw = 0.04;
+
+  const outer = new THREE.Shape();
+  outer.moveTo(x0, y0);
+  outer.lineTo(x1, y0);
+  outer.lineTo(x1, spring);
+  outer.absarc(cx, spring, r, 0, Math.PI, false);
+  outer.lineTo(x0, spring);
+  outer.closePath();
+
+  const inner = new THREE.Path();
+  const rIn = Math.max(0.05, r - fw);
+  inner.moveTo(x0 + fw, y0 + (op.kind === 'arch_door' ? 0 : fw));
+  inner.lineTo(x1 - fw, y0 + (op.kind === 'arch_door' ? 0 : fw));
+  inner.lineTo(x1 - fw, spring);
+  inner.absarc(cx, spring, rIn, 0, Math.PI, false);
+  inner.lineTo(x0 + fw, spring);
+  inner.closePath();
+  outer.holes.push(inner);
+
+  const geo = new THREE.ExtrudeGeometry(outer, { depth: thickness + 0.008, bevelEnabled: false, curveSegments: 24 });
+  geo.translate(0, 0, -(thickness + 0.008) / 2);
+  return geo;
 }
 
 function buildCurvedWallGeo(wall: ParametricWall): THREE.ExtrudeGeometry | null {
@@ -255,18 +289,34 @@ export const ParametricModel3D: React.FC<Props> = ({
         }
         const { geo, angle } = buildStraightWallGeo(w);
         return (
-          <mesh
+          <group
             key={w.id}
             name={w.id}
-            geometry={geo}
             position={[w.start[0], w.base_y_m, w.start[1]]}
             rotation={[0, -angle, 0]}
-            castShadow
-            receiveShadow
-            onClick={(e) => { e.stopPropagation(); onSelectObject?.(w.id); }}
           >
-            <meshStandardMaterial color={isSel ? '#38bdf8' : wallCol} roughness={0.82} clippingPlanes={clips} />
-          </mesh>
+            <mesh
+              geometry={geo}
+              castShadow
+              receiveShadow
+              onClick={(e) => { e.stopPropagation(); onSelectObject?.(w.id); }}
+            >
+              <meshStandardMaterial color={isSel ? '#38bdf8' : wallCol} roughness={0.82} clippingPlanes={clips} />
+            </mesh>
+            {/* Flush dark teak framing around arched doors & service windows */}
+            {w.openings
+              .filter((op) => op.kind === 'arch_window' || op.kind === 'arch_door')
+              .map((op) => (
+                <mesh
+                  key={`${op.id}-frame`}
+                  geometry={buildArchFrameGeo(op, w.thickness_m)}
+                  castShadow
+                  receiveShadow
+                >
+                  <meshStandardMaterial color="#3b2316" roughness={0.55} clippingPlanes={clips} />
+                </mesh>
+              ))}
+          </group>
         );
       })}
 

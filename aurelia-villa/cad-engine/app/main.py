@@ -6,6 +6,7 @@ from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 from app.adapters.dwg_converter import DWGConversionError, converter_status
@@ -54,6 +55,11 @@ from app.phase5.ai_chat_editor import (
     DiffOperation,
     apply_parametric_diff,
     propose_parametric_diff,
+)
+from app.phase6.exporters import (
+    export_format_matrix,
+    export_parametric_dxf,
+    export_parametric_json_bundle,
 )
 from app.schemas import CADDocument
 
@@ -345,3 +351,31 @@ def phase5_ai_propose(req: Phase5ProposeRequest) -> AIProposeResponse:
 @app.post("/phase5/ai/apply", response_model=AIApplyResponse)
 def phase5_ai_apply(req: Phase5ApplyRequest) -> AIApplyResponse:
     return apply_parametric_diff(req.model, req.operations)
+
+
+# ===================== PHASE 6 — VERIFIED CAD/BIM EXPORTS =====================
+
+
+@app.get("/phase6/export-formats")
+def phase6_export_formats() -> dict[str, Any]:
+    return export_format_matrix()
+
+
+@app.post("/phase6/export/dxf")
+def phase6_export_dxf(model: ParametricBuildingModel) -> Response:
+    payload, meta = export_parametric_dxf(model)
+    safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in model.project_id)
+    return Response(
+        content=payload,
+        media_type="application/dxf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_name}.dxf"',
+            "X-Export-SHA256": meta["sha256"],
+            "X-Export-Units": "meters",
+        },
+    )
+
+
+@app.post("/phase6/export/json")
+def phase6_export_json(model: ParametricBuildingModel) -> dict[str, Any]:
+    return export_parametric_json_bundle(model)

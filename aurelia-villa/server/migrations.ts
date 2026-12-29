@@ -116,6 +116,41 @@ const SCHEMA_STATEMENTS = [
     createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     INDEX idx_act_user (user_id)
   )`,
+
+  // Phase 6 — Private AI Studio Workspaces, Versions & Export History (additive only)
+  `CREATE TABLE IF NOT EXISTS \`studio_workspaces\` (
+    id VARCHAR(64) PRIMARY KEY,
+    owner_user_id VARCHAR(64) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    project_id VARCHAR(120) NULL,
+    model_json LONGTEXT NOT NULL,
+    source_storage_key VARCHAR(255) NULL,
+    is_private BOOLEAN NOT NULL DEFAULT TRUE,
+    createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updatedAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    INDEX idx_sw_owner (owner_user_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS \`studio_versions\` (
+    id VARCHAR(64) PRIMARY KEY,
+    workspace_id VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(64) NOT NULL,
+    label VARCHAR(255) NOT NULL,
+    model_json LONGTEXT NOT NULL,
+    createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    INDEX idx_sv_ws (workspace_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS \`studio_export_history\` (
+    id VARCHAR(64) PRIMARY KEY,
+    workspace_id VARCHAR(64) NOT NULL,
+    user_id VARCHAR(64) NOT NULL,
+    format VARCHAR(32) NOT NULL,
+    category VARCHAR(32) NOT NULL,
+    size_bytes INT NOT NULL DEFAULT 0,
+    sha256 VARCHAR(64) NULL,
+    createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    INDEX idx_seh_ws (workspace_id),
+    INDEX idx_seh_user (user_id)
+  )`,
 ];
 
 const SEED_PROJECTS = [
